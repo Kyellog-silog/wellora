@@ -1,6 +1,7 @@
 import type { QuizStep } from '../../data/types';
 import { RichText } from '../RichText';
 import { Icon } from '../Icon';
+import { Illustration } from '../Illustration';
 
 interface Props {
   step: QuizStep;
@@ -11,6 +12,7 @@ export function ChoiceStep({ step, onSelect }: Props) {
   const options = step.options ?? [];
   const isIconRow = options.length >= 2 && options.every((o) => o.icon && o.subtext);
   const isCardGrid = options.length === 2 && options.every((o) => o.emoji || o.icon);
+  const illustration = step.illustration && <Illustration name={step.illustration} />;
 
   // Icon-row layout (e.g. alcohol frequency): icon on the left, label + small
   // detail line stacked on the right — matches the reference funnel's
@@ -18,6 +20,7 @@ export function ChoiceStep({ step, onSelect }: Props) {
   if (isIconRow) {
     return (
       <div className="flex flex-col gap-2">
+        {illustration}
         {options.map((opt) => (
           <button
             key={opt.value}
@@ -42,20 +45,23 @@ export function ChoiceStep({ step, onSelect }: Props) {
   // button style (20px text, 8/16px padding).
   if (isCardGrid) {
     return (
-      <div className="grid grid-cols-2 gap-4">
-        {options.map((opt) => (
-          <button
-            key={opt.value}
-            onClick={() => onSelect(opt.value)}
-            className="flex flex-col items-center gap-2 rounded border border-brand bg-white px-4 py-2 text-xl leading-[30px] text-brand shadow-sm transition hover:bg-brand hover:text-white active:scale-[0.98]"
-          >
-            {opt.emoji && <span className="text-5xl">{opt.emoji}</span>}
-            {opt.icon && <Icon name={opt.icon} />}
-            <span>
-              <RichText text={opt.text} />
-            </span>
-          </button>
-        ))}
+      <div className="flex flex-col gap-4">
+        {illustration}
+        <div className="grid grid-cols-2 gap-4">
+          {options.map((opt) => (
+            <button
+              key={opt.value}
+              onClick={() => onSelect(opt.value)}
+              className="flex flex-col items-center gap-2 rounded border border-brand bg-white px-4 py-2 text-xl leading-[30px] text-brand shadow-sm transition hover:bg-brand hover:text-white active:scale-[0.98]"
+            >
+              {opt.emoji && <span className="text-5xl">{opt.emoji}</span>}
+              {opt.icon && <Icon name={opt.icon} />}
+              <span>
+                <RichText text={opt.text} />
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
     );
   }
@@ -64,6 +70,7 @@ export function ChoiceStep({ step, onSelect }: Props) {
   // (16px text, 6/12px padding, 4px radius), distinct from the larger btn-lg style.
   return (
     <div className="flex flex-col gap-2">
+      {illustration}
       {options.map((opt) => (
         <button
           key={opt.value}

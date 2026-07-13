@@ -150,6 +150,7 @@ export const quizSteps: QuizStep[] = [
     kind: 'choice',
     field: 'restaurantFrequency',
     heading: 'How often do you eat out?',
+    illustration: 'restaurant',
     options: [
       { text: 'Never', value: 'never' },
       { text: 'Once a week, at most', value: 'weekly' },

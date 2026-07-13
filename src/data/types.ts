@@ -23,6 +23,7 @@ export interface QuizStep {
   field?: string; // answers[field] = value, for choice/agree/numbers/textInput
   heading?: string;
   headingColor?: 'navy' | 'red'; // info-step heading color; red = warning/caution screens
+  illustration?: import('../components/Illustration').IllustrationKey; // decorative hero image above choice options
   subtext?: string; // supports **bold** and __underline__ spans, rendered via <RichText>
   subtext2?: string; // second paragraph, for info steps with multiple <p> blocks
   subtext3?: string; // third paragraph
