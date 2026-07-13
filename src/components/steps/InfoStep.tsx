@@ -1,16 +1,53 @@
+import type { QuizStep } from '../../data/types';
+import { RichText } from '../RichText';
+
 interface Props {
+  step: QuizStep;
   onContinue: () => void;
 }
 
-export function InfoStep({ onContinue }: Props) {
+// Info/interstitial screens sit inside a plain white card (25px padding, no
+// radius/shadow — matches the reference funnel's `.step-add-info` wrapper).
+// Headings are navy by default; warning/caution screens (low water, BMI) use
+// red instead, matching the reference funnel's `.text-red` class.
+export function InfoStep({ step, onContinue }: Props) {
+  const headingColorClass = step.headingColor === 'red' ? 'text-warning' : 'text-navy';
+
   return (
-    <div className="flex flex-col items-center gap-6">
-      <div className="flex h-20 w-20 items-center justify-center rounded-full bg-brand-light text-3xl">
-        💡
-      </div>
+    <div className="bg-white p-[25px] text-center">
+      {step.heading && (
+        <h4 className={`mb-3 text-2xl font-semibold leading-[1.2] ${headingColorClass}`}>
+          {step.heading}
+        </h4>
+      )}
+      {step.subtext && (
+        <p className="mb-4 text-base leading-6 text-ink">
+          <RichText text={step.subtext} />
+        </p>
+      )}
+      {step.list && (
+        <ul className="mb-4 list-inside list-disc space-y-1 text-left text-base leading-6 text-ink">
+          {step.list.map((item) => (
+            <li key={item.bold}>
+              <strong>{item.bold}</strong> {item.text}
+            </li>
+          ))}
+        </ul>
+      )}
+      {step.subtext2 && (
+        <p className="mb-4 text-base leading-6 text-ink">
+          <RichText text={step.subtext2} />
+        </p>
+      )}
+      {step.subtext3 && (
+        <p className="mb-4 text-base leading-6 text-ink">
+          <RichText text={step.subtext3} />
+        </p>
+      )}
+      {step.redCaption && <p className="mb-2 text-base text-warning">{step.redCaption}</p>}
       <button
         onClick={onContinue}
-        className="w-full rounded-[5px] border border-brand bg-brand px-4 py-2 text-xl font-normal leading-[30px] text-white transition hover:bg-brand-dark"
+        className="w-full rounded border border-brand bg-brand px-3 py-1.5 text-base font-normal leading-6 text-white transition hover:bg-brand-dark"
       >
         Continue
       </button>

@@ -20,9 +20,14 @@ export interface QuizStep {
   kind: StepKind;
   field?: string; // answers[field] = value, for choice/agree/numbers/textInput
   heading?: string;
-  subtext?: string;
+  headingColor?: 'navy' | 'red'; // info-step heading color; red = warning/caution screens
+  subtext?: string; // supports **bold** and __underline__ spans, rendered via <RichText>
+  subtext2?: string; // second paragraph, for info steps with multiple <p> blocks
+  subtext3?: string; // third paragraph
+  redCaption?: string; // small red caption line (e.g. above the BMI chart image)
   options?: QuizOption[]; // choice / multiChoice
   testimonials?: { name: string; result: string; quote: string }[];
+  list?: { bold: string; text: string }[]; // info-step bullet facts (bold lead-in + plain rest)
   placeholder?: string; // textInput
 }
 

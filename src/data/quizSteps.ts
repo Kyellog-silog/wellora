@@ -33,7 +33,9 @@ export const quizSteps: QuizStep[] = [
     kind: 'info',
     heading: '“A goal without a plan is just a wish”',
     subtext:
-      'We’ll build an effective plan and tailor it to you personally, so you reach your goal faster. All you need to do is answer a few quick questions.',
+      'We’ll build **an effective plan and tailor it to you personally**, so you reach your goal faster!',
+    subtext2:
+      'All you need to do is answer a few quick questions: based on that, we’ll build a plan that’s uniquely suited to what you’re after.',
   },
   {
     id: 'lifestyle',
@@ -70,9 +72,9 @@ export const quizSteps: QuizStep[] = [
     field: 'activityLevel',
     heading: 'How often do you currently exercise?',
     options: [
-      { text: 'Regularly — at least 3x/week, 30-60 min', value: 'regular' },
-      { text: 'Occasionally — about once a week', value: 'sometimes' },
-      { text: 'Rarely or never', value: 'never' },
+      { text: '**Regularly.** At least 3 times a week, 30 to 60 minutes', value: 'regular' },
+      { text: '**Occasionally.** At least once a week for 30 minutes', value: 'sometimes' },
+      { text: '**Rarely.** Less than once a week, or never', value: 'never' },
     ],
   },
   {
@@ -96,9 +98,12 @@ export const quizSteps: QuizStep[] = [
   {
     id: 'waterInfo',
     kind: 'info',
-    heading: 'Heads up!',
+    heading: 'Important!',
+    headingColor: 'red',
     subtext:
-      'Drinking too little water can make weight loss much harder, and can cause headaches, dry skin, and low energy. Tip: aim for at least 8 glasses a day.',
+      'Drinking too little water a day can make weight loss much more difficult. It can also cause headaches, dry skin, lack of energy, and even negatively affect your health.',
+    subtext2: 'When the body gets too little water, it starts to store it, **thus contributing to weight gain.**',
+    subtext3: '__Tip:__ try to drink at least 8 glasses of water a day.',
   },
   {
     id: 'alcohol',
@@ -130,7 +135,15 @@ export const quizSteps: QuizStep[] = [
     id: 'drinksInfo',
     kind: 'info',
     heading: 'Did you know?',
-    subtext: 'It’s not just meals — drinks can be a hidden source of extra calories that quietly get in the way of weight loss.',
+    list: [
+      { bold: '1 pint (0.5L) of lager beer is about:', text: '250 kcal' },
+      { bold: '1 pint (0.5L) of dark beer is about:', text: '340 kcal' },
+      { bold: '1 glass (150ml) of dry red wine is about:', text: '125 kcal' },
+      { bold: '1 glass (250ml) of apple juice is about:', text: '115 kcal' },
+      { bold: '1 glass (250ml) of cola or other sugary soda is about:', text: '110 kcal' },
+    ],
+    subtext2:
+      'It’s not just meals — drinks can be a hidden source of extra “backup” energy that quietly gets in the way of weight loss.',
   },
   {
     id: 'restaurants',
@@ -206,7 +219,7 @@ export const quizSteps: QuizStep[] = [
     kind: 'info',
     heading: 'It’s not your fault',
     subtext:
-      'Staying consistent is hard when results don’t show up right away. The Wellora team is with you every step — we’ll make sticking to your plan easier than ever.',
+      'Staying consistent is hard when results don’t show up right away. The **Wellora team is with you every step of the way** — we’ll give you the support and motivation to get there faster. Together, we’ll make sticking to your plan easier than ever.',
   },
   {
     id: 'multitasking',
@@ -423,7 +436,9 @@ export const quizSteps: QuizStep[] = [
     kind: 'info',
     heading: 'Thanks for being honest with us',
     subtext:
-      'Every answer matters — simply finishing this quiz shows you’re serious about your health. You might be surprised how soon things start to change. That’s what happened for Elena, one of our members, who lost more than 20 kg with a Wellora plan.',
+      'Every answer matters — simply finishing this quiz shows you’re serious about taking care of yourself and your health. You might be surprised how soon your shape starts to change.',
+    subtext2:
+      'That’s what happened for Elena, one of our thousands of happy members. **Elena lost more than 20 kg with a Wellora plan!**',
   },
   {
     id: 'nutritionKnowledge',
@@ -495,8 +510,10 @@ export const quizSteps: QuizStep[] = [
     id: 'bmiInfo',
     kind: 'info',
     heading: 'Health & BMI',
+    headingColor: 'red',
     subtext:
       'Maintaining a healthy body weight can significantly lower your risk of diabetes, high blood pressure, and high cholesterol.',
+    redCaption: 'BMI and health risks',
   },
   {
     id: 'leadCapture',

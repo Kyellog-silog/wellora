@@ -1,4 +1,5 @@
 import type { QuizStep } from '../../data/types';
+import { RichText } from '../RichText';
 
 interface Props {
   step: QuizStep;
@@ -22,7 +23,7 @@ export function ChoiceStep({ step, onSelect }: Props) {
             className="flex flex-col items-center gap-2 rounded border border-brand bg-white px-4 py-2 text-xl leading-[30px] text-brand shadow-sm transition hover:bg-brand hover:text-white active:scale-[0.98]"
           >
             <span className="text-5xl">{opt.emoji}</span>
-            <span>{opt.text}</span>
+            <span><RichText text={opt.text} /></span>
           </button>
         ))}
       </div>
@@ -40,7 +41,7 @@ export function ChoiceStep({ step, onSelect }: Props) {
           className="w-full rounded border border-brand bg-white px-3 py-1.5 text-center text-base font-normal leading-6 text-brand transition hover:bg-brand hover:text-white active:scale-[0.99]"
         >
           {opt.emoji && <span className="mr-2">{opt.emoji}</span>}
-          {opt.text}
+          <RichText text={opt.text} />
         </button>
       ))}
     </div>

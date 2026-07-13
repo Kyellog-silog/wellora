@@ -59,7 +59,7 @@ export function QuizPage() {
           />
         );
       case 'info':
-        return <InfoStep onContinue={goNext} />;
+        return <InfoStep step={step} onContinue={goNext} />;
       case 'testimonials':
         return <TestimonialsStep step={step} onContinue={goNext} />;
       case 'textInput':
@@ -107,11 +107,15 @@ export function QuizPage() {
       <Header onBack={stepIndex > 0 && step.kind !== 'loading' ? back : undefined} />
       <ProgressBar current={stepIndex} total={TOTAL_STEPS} />
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-[15px] py-8">
-        {step.heading && (
-          <h1 className="mb-4 text-center text-2xl font-medium leading-[1.2] text-ink">{step.heading}</h1>
-        )}
-        {step.subtext && (
-          <p className="mb-4 text-center text-xl font-light leading-[30px] text-ink">{step.subtext}</p>
+        {step.kind !== 'info' && step.kind !== 'testimonials' && (
+          <>
+            {step.heading && (
+              <h1 className="mb-4 text-center text-2xl font-medium leading-[1.2] text-ink">{step.heading}</h1>
+            )}
+            {step.subtext && (
+              <p className="mb-4 text-center text-xl font-light leading-[30px] text-ink">{step.subtext}</p>
+            )}
+          </>
         )}
         <div className="flex-1">{renderStep()}</div>
       </main>

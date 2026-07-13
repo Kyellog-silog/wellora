@@ -5,7 +5,7 @@ export function Footer() {
         <div>
           <h2 className="mb-2 font-semibold text-white">Service operator</h2>
           <p className="leading-relaxed">
-            Wellora Labs, Inc.
+            <strong>Wellora Labs, Inc.</strong>
             <br />
             228 Harbor View Rd, Suite 410
             <br />
