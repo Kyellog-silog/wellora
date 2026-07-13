@@ -405,6 +405,7 @@ export const quizSteps: QuizStep[] = [
     field: 'pastMethodsTried',
     heading: 'Have you tried any of these to lose weight before?',
     subtext: 'Select as many as apply',
+    compact: true,
     options: [
       { text: 'Products advertised on TV, radio, or in magazines', value: 'advertised_products' },
       { text: 'Seeing a nutritionist', value: 'nutritionist' },
@@ -503,7 +504,7 @@ export const quizSteps: QuizStep[] = [
     id: 'loading',
     kind: 'loading',
     heading: 'Your plan is almost ready!',
-    subtext: 'Crunching the numbers…',
+    subtext: 'Calculating and preparing your results',
   },
   {
     id: 'bmiInfo',
@@ -513,6 +514,7 @@ export const quizSteps: QuizStep[] = [
     subtext:
       'Maintaining a healthy body weight can significantly lower your risk of diabetes, high blood pressure, and high cholesterol.',
     redCaption: 'BMI and health risks',
+    showBmiChart: true,
   },
   {
     id: 'leadCapture',

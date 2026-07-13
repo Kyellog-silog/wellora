@@ -1,51 +1,47 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 
 interface Props {
   onDone: () => void;
 }
 
+// Matches the reference funnel's four progress bars exactly: same colors,
+// same 5s fill duration, same 4s stagger between starts (0s/4s/8s/12s — a
+// total of 17s, matching the delayed "Continue" button it found on the
+// generating screen).
 const STAGES = [
-  'Analyzing your body metrics',
-  'Analyzing your meals & activity',
-  'Analyzing your health profile',
-  'Building your personalized plan',
+  { label: 'Analysis of body parameters', color: '#219ebc', delay: 0 },
+  { label: 'Analysis of meals and activities', color: '#023047', delay: 4 },
+  { label: 'Health status analysis', color: '#ffb703', delay: 8 },
+  { label: 'Preparing a personalized plan', color: '#fb8500', delay: 12 },
 ];
 
-const STAGE_MS = 1500;
+const FILL_SECONDS = 5;
+const TOTAL_MS = (STAGES[STAGES.length - 1].delay + FILL_SECONDS) * 1000;
 
 export function LoadingStep({ onDone }: Props) {
-  const [activeStage, setActiveStage] = useState(0);
-
   useEffect(() => {
-    if (activeStage >= STAGES.length) {
-      const t = setTimeout(onDone, 500);
-      return () => clearTimeout(t);
-    }
-    const t = setTimeout(() => setActiveStage((s) => s + 1), STAGE_MS);
+    const t = setTimeout(onDone, TOTAL_MS);
     return () => clearTimeout(t);
-  }, [activeStage, onDone]);
+  }, [onDone]);
 
   return (
     <div className="flex flex-col gap-5">
-      {STAGES.map((label, i) => {
-        const done = i < activeStage;
-        const active = i === activeStage;
-        return (
-          <div key={label} className="text-left">
-            <div className="mb-1 flex items-center justify-between text-sm font-medium text-ink/80">
-              <span>{label}</span>
-              {done && <span className="text-brand">✓</span>}
-            </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-brand-light">
-              <div
-                className={`h-full rounded-full bg-brand transition-all ${
-                  done ? 'w-full' : active ? 'w-full duration-[1.4s] ease-linear' : 'w-0'
-                }`}
-              />
-            </div>
+      {STAGES.map((stage) => (
+        <div key={stage.label} className="text-center">
+          <div className="mb-2 text-sm font-medium text-ink">{stage.label}</div>
+          <div className="rounded-full bg-white px-[5px] py-0 shadow-sm">
+            <div
+              className="h-[15px] rounded-full shadow-[0_10px_40px_-10px_rgba(255,255,255,0.9)]"
+              style={{
+                backgroundColor: stage.color,
+                animation: `load-bar ${FILL_SECONDS}s linear forwards`,
+                animationDelay: `${stage.delay}s`,
+                width: 0,
+              }}
+            />
           </div>
-        );
-      })}
+        </div>
+      ))}
     </div>
   );
 }

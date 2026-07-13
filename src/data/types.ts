@@ -25,10 +25,12 @@ export interface QuizStep {
   headingColor?: 'navy' | 'red'; // info-step heading color; red = warning/caution screens
   illustration?: import('../components/Illustration').IllustrationKey; // decorative hero image above choice options
   mixedLayout?: boolean; // first 2 options render as a 2-col grid, remaining options stack full-width below
+  compact?: boolean; // multiChoice: compact 16px checkbox style instead of the default btn-lg 20px style
   subtext?: string; // supports **bold** and __underline__ spans, rendered via <RichText>
   subtext2?: string; // second paragraph, for info steps with multiple <p> blocks
   subtext3?: string; // third paragraph
-  redCaption?: string; // small red caption line (e.g. above the BMI chart image)
+  redCaption?: string; // small red caption line (e.g. above the BMI chart)
+  showBmiChart?: boolean; // renders the dynamic BMI-vs-risk chart using the user's own answers
   options?: QuizOption[]; // choice / multiChoice
   testimonials?: { name: string; quote: string }[];
   list?: { bold: string; text: string }[]; // info-step bullet facts (bold lead-in + plain rest)

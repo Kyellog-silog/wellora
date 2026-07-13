@@ -6,11 +6,16 @@ interface Props {
   onContinue: (values: string[]) => void;
 }
 
-// Matches the reference funnel's checkbox-option style exactly: btn-lg sizing
-// (20px text, 8/16px padding, ~5px radius) and a plain native checkbox glyph
-// rather than a custom-drawn indicator.
+// Matches the reference funnel's checkbox-option style exactly, including a
+// plain native checkbox glyph rather than a custom-drawn indicator. Most
+// multi-select steps use the larger btn-lg style (20px text, 8/16px padding);
+// a couple (e.g. "past weight-loss methods") use the compact 16px style
+// instead — controlled by step.compact.
 export function MultiChoiceStep({ step, onContinue }: Props) {
   const [selected, setSelected] = useState<string[]>([]);
+  const sizeClasses = step.compact
+    ? 'rounded px-3 py-1.5 text-base leading-6'
+    : 'rounded-[5px] px-4 py-2 text-xl leading-[30px]';
 
   function toggle(value: string) {
     setSelected((prev) =>
@@ -26,7 +31,7 @@ export function MultiChoiceStep({ step, onContinue }: Props) {
           <button
             key={opt.value}
             onClick={() => toggle(opt.value)}
-            className={`w-full rounded-[5px] border border-brand px-4 py-2 text-center text-xl font-normal leading-[30px] transition ${
+            className={`w-full border border-brand text-center font-normal transition ${sizeClasses} ${
               active ? 'bg-brand text-white' : 'bg-white text-brand hover:bg-brand hover:text-white'
             }`}
           >
@@ -37,7 +42,7 @@ export function MultiChoiceStep({ step, onContinue }: Props) {
       })}
       <button
         onClick={() => onContinue(selected)}
-        className="mt-1 w-full rounded-[5px] border border-brand bg-brand px-4 py-2 text-xl font-normal leading-[30px] text-white transition hover:bg-brand-dark"
+        className={`mt-1 w-full border border-brand bg-brand font-normal text-white transition hover:bg-brand-dark ${sizeClasses}`}
       >
         Continue
       </button>

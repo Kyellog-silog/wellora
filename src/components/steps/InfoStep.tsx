@@ -1,5 +1,8 @@
 import type { QuizStep } from '../../data/types';
 import { RichText } from '../RichText';
+import { BmiRiskChart } from '../BmiRiskChart';
+import { useQuizStore } from '../../state/quizStore';
+import { calcBmi } from '../../lib/results';
 
 interface Props {
   step: QuizStep;
@@ -12,6 +15,11 @@ interface Props {
 // red instead, matching the reference funnel's `.text-red` class.
 export function InfoStep({ step, onContinue }: Props) {
   const headingColorClass = step.headingColor === 'red' ? 'text-warning' : 'text-navy';
+  const answers = useQuizStore((s) => s.answers);
+  const bmi =
+    step.showBmiChart && answers.height && answers.weight
+      ? calcBmi(Number(answers.weight), Number(answers.height))
+      : null;
 
   return (
     <div className="bg-white p-[25px] text-center">
@@ -45,6 +53,11 @@ export function InfoStep({ step, onContinue }: Props) {
         </p>
       )}
       {step.redCaption && <p className="mb-2 text-base text-warning">{step.redCaption}</p>}
+      {bmi !== null && (
+        <div className="mb-4">
+          <BmiRiskChart bmi={bmi} />
+        </div>
+      )}
       <button
         onClick={onContinue}
         className="w-full rounded border border-brand bg-brand px-3 py-1.5 text-base font-normal leading-6 text-white transition hover:bg-brand-dark"
