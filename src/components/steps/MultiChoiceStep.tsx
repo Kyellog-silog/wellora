@@ -26,8 +26,8 @@ export function MultiChoiceStep({ step, onContinue }: Props) {
           <button
             key={opt.value}
             onClick={() => toggle(opt.value)}
-            className={`w-full rounded-[5px] border px-4 py-2 text-center text-xl font-normal leading-[30px] transition ${
-              active ? 'border-brand bg-brand-light text-brand-dark' : 'border-brand bg-white text-brand'
+            className={`w-full rounded-[5px] border border-brand px-4 py-2 text-center text-xl font-normal leading-[30px] transition ${
+              active ? 'bg-brand text-white' : 'bg-white text-brand hover:bg-brand hover:text-white'
             }`}
           >
             <input type="checkbox" checked={active} readOnly className="mr-2 align-middle" />

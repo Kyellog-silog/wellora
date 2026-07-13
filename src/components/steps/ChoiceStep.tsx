@@ -19,7 +19,7 @@ export function ChoiceStep({ step, onSelect }: Props) {
           <button
             key={opt.value}
             onClick={() => onSelect(opt.value)}
-            className="flex flex-col items-center gap-2 rounded border border-brand bg-white px-4 py-2 text-xl leading-[30px] text-brand shadow-sm transition hover:bg-brand-light active:scale-[0.98]"
+            className="flex flex-col items-center gap-2 rounded border border-brand bg-white px-4 py-2 text-xl leading-[30px] text-brand shadow-sm transition hover:bg-brand hover:text-white active:scale-[0.98]"
           >
             <span className="text-5xl">{opt.emoji}</span>
             <span>{opt.text}</span>
@@ -37,7 +37,7 @@ export function ChoiceStep({ step, onSelect }: Props) {
         <button
           key={opt.value}
           onClick={() => onSelect(opt.value)}
-          className="w-full rounded border border-brand bg-white px-3 py-1.5 text-center text-base font-normal leading-6 text-brand transition hover:bg-brand-light active:scale-[0.99]"
+          className="w-full rounded border border-brand bg-white px-3 py-1.5 text-center text-base font-normal leading-6 text-brand transition hover:bg-brand hover:text-white active:scale-[0.99]"
         >
           {opt.emoji && <span className="mr-2">{opt.emoji}</span>}
           {opt.text}
