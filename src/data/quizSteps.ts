@@ -311,18 +311,15 @@ export const quizSteps: QuizStep[] = [
     testimonials: [
       {
         name: 'Maria',
-        result: 'Back to her pre-pregnancy weight',
-        quote: 'Thanks to Wellora I’m finally back to my pre-pregnancy weight! The recipes were quick enough to make even with the kids around.',
+        quote: 'Thanks to Wellora I’m finally back to my pre-pregnancy weight! The recipes were quick and easy, I managed to make them even with the kids around.',
       },
       {
         name: 'Sofia',
-        result: 'Lost 15+ kg',
-        quote: 'I’d recommend it to anyone. I lost over 15 kg and it barely felt like effort — I just followed the plan. Really happy with it.',
+        quote: 'I’d recommend it to anyone. I lost over 15 kg and didn’t even have to force myself. It was enough to just follow the plan. I’m very happy with it.',
       },
       {
         name: 'Marco',
-        result: 'Went from 115kg to 102kg',
-        quote: 'Dropped from 115 kg to 102 kg in just a few weeks. I’m not stopping — sticking with Wellora for the long run.',
+        quote: 'I went from 115 kg to 102 kg in just a few weeks. I’m not going to stop, and I want to keep using Wellora.',
       },
     ],
   },

@@ -29,7 +29,7 @@ export interface QuizStep {
   subtext3?: string; // third paragraph
   redCaption?: string; // small red caption line (e.g. above the BMI chart image)
   options?: QuizOption[]; // choice / multiChoice
-  testimonials?: { name: string; result: string; quote: string }[];
+  testimonials?: { name: string; quote: string }[];
   list?: { bold: string; text: string }[]; // info-step bullet facts (bold lead-in + plain rest)
   placeholder?: string; // textInput
 }
