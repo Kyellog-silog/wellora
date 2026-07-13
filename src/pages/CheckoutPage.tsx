@@ -1,0 +1,140 @@
+import { useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Header } from '../components/Header';
+import { Footer } from '../components/Footer';
+import { getPlan } from '../data/plans';
+import { createCheckoutSession } from '../lib/checkout';
+import { useQuizStore } from '../state/quizStore';
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function CheckoutPage() {
+  const [params] = useSearchParams();
+  const navigate = useNavigate();
+  const plan = getPlan(params.get('plan'));
+  const storedName = useQuizStore((s) => (s.answers.name as string) || '');
+  const storedEmail = useQuizStore((s) => (s.answers.email as string) || '');
+
+  const [firstName, setFirstName] = useState(storedName.split(' ')[0] ?? '');
+  const [lastName, setLastName] = useState(storedName.split(' ').slice(1).join(' '));
+  const [email, setEmail] = useState(storedEmail);
+  const [touched, setTouched] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+
+  const valid = firstName.trim() && lastName.trim() && EMAIL_RE.test(email);
+
+  async function handleSubmit() {
+    setTouched(true);
+    if (!valid) return;
+    setSubmitting(true);
+    const { redirectUrl } = await createCheckoutSession({
+      planId: plan.id,
+      customer: { firstName: firstName.trim(), lastName: lastName.trim(), email: email.trim() },
+    });
+    navigate(redirectUrl);
+  }
+
+  const discountPct = Math.round((1 - plan.price / plan.originalPrice) * 100);
+
+  return (
+    <div className="min-h-screen bg-tint">
+      <Header />
+      <main className="mx-auto w-full max-w-md px-5 py-8">
+        <SectionCard title="Order summary">
+          <div className="flex items-start justify-between border-b border-brand/10 pb-3">
+            <div>
+              <p className="font-semibold text-ink">{plan.name}</p>
+              <p className="text-sm text-muted">{plan.description}</p>
+              <p className="text-xs text-muted-light">Auto-renews monthly</p>
+            </div>
+            <p className="font-semibold text-ink">€{plan.originalPrice}</p>
+          </div>
+          <div className="flex justify-between py-2 text-sm">
+            <span className="text-muted">Discount -{discountPct}%</span>
+            <span className="font-medium text-accent">-€{plan.originalPrice - plan.price}</span>
+          </div>
+          <div className="flex justify-between border-t border-brand/10 pt-2">
+            <span className="font-bold text-ink">TOTAL</span>
+            <span className="font-bold text-brand">€{plan.price}</span>
+          </div>
+        </SectionCard>
+
+        <SectionCard title="Your details">
+          <div className="flex flex-col gap-3 text-left">
+            <Field label="First name" value={firstName} onChange={setFirstName} error={touched && !firstName.trim()} />
+            <Field label="Last name" value={lastName} onChange={setLastName} error={touched && !lastName.trim()} />
+            <Field
+              label="Email address"
+              value={email}
+              onChange={setEmail}
+              type="email"
+              error={touched && !EMAIL_RE.test(email)}
+            />
+            <button
+              onClick={handleSubmit}
+              disabled={submitting}
+              className="mt-2 w-full rounded-xl bg-brand px-5 py-4 font-semibold text-white shadow-sm transition hover:bg-brand-dark disabled:opacity-60"
+            >
+              {submitting ? 'Processing…' : 'Complete order'}
+            </button>
+          </div>
+        </SectionCard>
+
+        <SectionCard>
+          <p className="mb-2 text-sm font-semibold text-ink">
+            Electronic delivery — you’ll receive a PDF eBook at the email address provided
+          </p>
+          <p className="mb-2 text-sm text-muted">
+            Since every plan is personalized, you’ll receive your eBook within 2-3 business days of
+            payment and completing the quiz.
+          </p>
+          <p className="mb-2 text-sm text-muted">
+            Each month, your subscription renews automatically and you’ll receive a new PDF plan for
+            the following month at the email address provided.
+          </p>
+          <p className="text-sm text-muted">
+            You can cancel anytime, at least 1 business day before your next renewal.
+          </p>
+        </SectionCard>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function SectionCard({ title, children }: { title?: string; children: React.ReactNode }) {
+  return (
+    <div className="mb-4 overflow-hidden rounded-xl bg-white shadow-sm">
+      {title && <div className="bg-brand px-4 py-2.5 font-semibold text-white">{title}</div>}
+      <div className="p-4">{children}</div>
+    </div>
+  );
+}
+
+function Field({
+  label,
+  value,
+  onChange,
+  type = 'text',
+  error,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  type?: string;
+  error?: boolean;
+}) {
+  return (
+    <div>
+      <label className="mb-1 block text-sm font-medium text-ink/80">{label}</label>
+      <input
+        type={type}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className={`w-full rounded-xl border-2 bg-white px-4 py-3 text-ink outline-none focus:border-brand ${
+          error ? 'border-accent' : 'border-brand/30'
+        }`}
+      />
+    </div>
+  );
+}

@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --color-brand: #0f9d74;
+  --color-brand-dark: #0b7a5a;
+  --color-brand-light: #e6f5f0;
+  --color-accent: #f4623a;
+  --color-tint: #f3f7f6;
+  --color-ink: #1f2937;
+  --color-muted: #4b5563;
+  --color-muted-light: #6b7280;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+}
