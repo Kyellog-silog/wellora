@@ -13,6 +13,8 @@ export interface QuizOption {
   text: string;
   value: string;
   emoji?: string;
+  icon?: import('../components/Icon').IconKey;
+  subtext?: string; // secondary detail line (e.g. "(never or once a year)")
 }
 
 export interface QuizStep {

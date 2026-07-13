@@ -111,9 +111,9 @@ export const quizSteps: QuizStep[] = [
     field: 'alcoholFrequency',
     heading: 'How often do you drink alcohol?',
     options: [
-      { text: 'Rarely or never', value: 'none' },
-      { text: 'Occasionally (a couple times a month, at most)', value: 'occasional' },
-      { text: 'Regularly (more than 3x a month)', value: 'regular' },
+      { text: 'Rarely', value: 'none', icon: 'wine-empty', subtext: '(never or once a year)' },
+      { text: 'Occasionally', value: 'occasional', icon: 'wine-half', subtext: '(rarely, no more than 2x a month)' },
+      { text: 'Regularly', value: 'regular', icon: 'wine-full', subtext: '(more than 3x a month)' },
     ],
   },
   {
@@ -163,8 +163,8 @@ export const quizSteps: QuizStep[] = [
     field: 'likesSweets',
     heading: 'Do you enjoy sweets — and let yourself have them?',
     options: [
-      { text: 'Yes', value: 'yes' },
-      { text: 'No', value: 'no' },
+      { text: 'Yes', value: 'yes', icon: 'sweet' },
+      { text: 'No', value: 'no', icon: 'no-sweet' },
     ],
   },
   {
@@ -174,8 +174,8 @@ export const quizSteps: QuizStep[] = [
     heading: 'Do you snack on salty foods sometimes?',
     subtext: 'Chips, crackers, nuts, that sort of thing.',
     options: [
-      { text: 'Yes', value: 'yes' },
-      { text: 'No', value: 'no' },
+      { text: 'Yes', value: 'yes', icon: 'salty' },
+      { text: 'No', value: 'no', icon: 'no-salty' },
     ],
   },
   {
@@ -331,8 +331,8 @@ export const quizSteps: QuizStep[] = [
     field: 'wantsQuickMeals',
     heading: 'Is it important that meals are quick to make?',
     options: [
-      { text: 'Yes', value: 'yes' },
-      { text: 'No', value: 'no' },
+      { text: 'Yes', value: 'yes', icon: 'fast' },
+      { text: 'No', value: 'no', icon: 'slow' },
     ],
   },
   {
@@ -341,8 +341,8 @@ export const quizSteps: QuizStep[] = [
     field: 'wantsBudgetMeals',
     heading: 'Do you want meals made with budget-friendly ingredients?',
     options: [
-      { text: 'Yes', value: 'yes' },
-      { text: 'No', value: 'no' },
+      { text: 'Yes', value: 'yes', icon: 'cheap' },
+      { text: 'No', value: 'no', icon: 'expensive' },
     ],
   },
   {
