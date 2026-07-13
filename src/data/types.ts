@@ -24,6 +24,7 @@ export interface QuizStep {
   heading?: string;
   headingColor?: 'navy' | 'red'; // info-step heading color; red = warning/caution screens
   illustration?: import('../components/Illustration').IllustrationKey; // decorative hero image above choice options
+  mixedLayout?: boolean; // first 2 options render as a 2-col grid, remaining options stack full-width below
   subtext?: string; // supports **bold** and __underline__ spans, rendered via <RichText>
   subtext2?: string; // second paragraph, for info steps with multiple <p> blocks
   subtext3?: string; // third paragraph

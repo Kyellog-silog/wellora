@@ -348,10 +348,11 @@ export const quizSteps: QuizStep[] = [
     kind: 'choice',
     field: 'familyHistory',
     heading: 'Does diabetes or heart disease run in your family?',
+    mixedLayout: true,
     options: [
       { text: 'Yes', value: 'yes' },
       { text: 'No', value: 'no' },
-      { text: 'Prefer not to say', value: 'unspecified' },
+      { text: 'I don’t want to answer this question', value: 'unspecified' },
     ],
   },
   {
