@@ -16,7 +16,7 @@ export function AgreeStep({ onSelect }: Props) {
               key={value}
               onClick={() => onSelect(value)}
               aria-label={`Rate ${value} of 5`}
-              className={`flex h-14 w-14 items-center justify-center rounded-full border-2 border-brand bg-brand text-2xl text-white shadow-sm transition hover:scale-105 ${
+              className={`rounded-[10px] border border-brand bg-brand px-3.5 py-5 text-2xl text-white transition hover:bg-brand-dark ${
                 faded ? 'opacity-60' : ''
               }`}
             >

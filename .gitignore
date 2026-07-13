@@ -26,3 +26,5 @@ research/
 *.sln
 *.sw?
 .mcp.json
+
+.vercel

@@ -6,6 +6,9 @@ interface Props {
   onContinue: (values: string[]) => void;
 }
 
+// Matches the reference funnel's checkbox-option style exactly: btn-lg sizing
+// (20px text, 8/16px padding, ~5px radius) and a plain native checkbox glyph
+// rather than a custom-drawn indicator.
 export function MultiChoiceStep({ step, onContinue }: Props) {
   const [selected, setSelected] = useState<string[]>([]);
 
@@ -16,29 +19,25 @@ export function MultiChoiceStep({ step, onContinue }: Props) {
   }
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-2">
       {step.options?.map((opt) => {
         const active = selected.includes(opt.value);
         return (
           <button
             key={opt.value}
             onClick={() => toggle(opt.value)}
-            className={`w-full rounded-xl border-2 px-5 py-4 text-center font-medium shadow-sm transition active:scale-[0.99] ${
-              active
-                ? 'border-brand bg-brand-light text-brand-dark'
-                : 'border-brand/30 bg-white text-brand-dark hover:border-brand'
+            className={`w-full rounded-[5px] border px-4 py-2 text-center text-xl font-normal leading-[30px] transition ${
+              active ? 'border-brand bg-brand-light text-brand-dark' : 'border-brand bg-white text-brand'
             }`}
           >
-            <span className="mr-2 inline-block h-4 w-4 rounded border-2 border-current align-middle">
-              {active && <span className="block h-full w-full scale-75 rounded-sm bg-current" />}
-            </span>
+            <input type="checkbox" checked={active} readOnly className="mr-2 align-middle" />
             {opt.text}
           </button>
         );
       })}
       <button
         onClick={() => onContinue(selected)}
-        className="mt-2 w-full rounded-xl bg-brand px-5 py-4 font-semibold text-white shadow-sm transition hover:bg-brand-dark"
+        className="mt-1 w-full rounded-[5px] border border-brand bg-brand px-4 py-2 text-xl font-normal leading-[30px] text-white transition hover:bg-brand-dark"
       >
         Continue
       </button>

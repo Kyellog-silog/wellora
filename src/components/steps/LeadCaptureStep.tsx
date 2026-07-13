@@ -27,7 +27,7 @@ export function LeadCaptureStep({ onSubmit }: Props) {
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="w-full rounded-xl border-2 border-brand/30 bg-white px-4 py-3 text-ink outline-none focus:border-brand"
+          className="w-full rounded border border-brand/40 bg-white px-3 py-1.5 text-base text-ink outline-none focus:border-brand"
         />
         {touched && !nameValid && <p className="mt-1 text-xs text-accent">Please enter your name</p>}
       </div>
@@ -37,13 +37,13 @@ export function LeadCaptureStep({ onSubmit }: Props) {
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full rounded-xl border-2 border-brand/30 bg-white px-4 py-3 text-ink outline-none focus:border-brand"
+          className="w-full rounded border border-brand/40 bg-white px-3 py-1.5 text-base text-ink outline-none focus:border-brand"
         />
         {touched && !emailValid && <p className="mt-1 text-xs text-accent">Please enter a valid email</p>}
       </div>
       <button
         onClick={handleSubmit}
-        className="mt-2 w-full rounded-xl bg-brand px-5 py-4 font-semibold text-white shadow-sm transition hover:bg-brand-dark"
+        className="mt-2 w-full rounded-[5px] border border-brand bg-brand px-4 py-2 text-xl font-normal leading-[30px] text-white transition hover:bg-brand-dark"
       >
         Create my plan
       </button>

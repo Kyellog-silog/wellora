@@ -21,7 +21,7 @@ export function TestimonialsStep({ step, onContinue }: Props) {
       ))}
       <button
         onClick={onContinue}
-        className="mt-2 w-full rounded-xl bg-brand px-5 py-4 font-semibold text-white shadow-sm transition hover:bg-brand-dark"
+        className="mt-2 w-full rounded-[5px] border border-brand bg-brand px-4 py-2 text-xl font-normal leading-[30px] text-white transition hover:bg-brand-dark"
       >
         Continue
       </button>

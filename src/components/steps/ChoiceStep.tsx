@@ -6,7 +6,8 @@ interface Props {
 }
 
 // Steps with exactly 2 emoji options (currently just gender) render as a 2-column
-// image card grid — matches the reference funnel's distinctive first-screen layout.
+// image card grid — matches the reference funnel's distinctive first-screen layout,
+// which also uses its larger "btn-lg" button style (20px text, 8/16px padding).
 export function ChoiceStep({ step, onSelect }: Props) {
   const options = step.options ?? [];
   const isCardGrid = options.length === 2 && options.every((o) => o.emoji);
@@ -18,23 +19,25 @@ export function ChoiceStep({ step, onSelect }: Props) {
           <button
             key={opt.value}
             onClick={() => onSelect(opt.value)}
-            className="flex flex-col items-center gap-2 rounded-xl border-2 border-brand/30 bg-white px-3 py-6 shadow-sm transition hover:border-brand hover:bg-brand-light active:scale-[0.98]"
+            className="flex flex-col items-center gap-2 rounded border border-brand bg-white px-4 py-2 text-xl leading-[30px] text-brand shadow-sm transition hover:bg-brand-light active:scale-[0.98]"
           >
             <span className="text-5xl">{opt.emoji}</span>
-            <span className="font-semibold text-brand-dark">{opt.text}</span>
+            <span>{opt.text}</span>
           </button>
         ))}
       </div>
     );
   }
 
+  // Plain single-select list — matches the reference funnel's compact button style
+  // (16px text, 6/12px padding, 4px radius), distinct from the larger btn-lg style.
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-2">
       {options.map((opt) => (
         <button
           key={opt.value}
           onClick={() => onSelect(opt.value)}
-          className="w-full rounded-xl border-2 border-brand/30 bg-white px-5 py-4 text-center font-medium text-brand-dark shadow-sm transition hover:border-brand hover:bg-brand-light active:scale-[0.99]"
+          className="w-full rounded border border-brand bg-white px-3 py-1.5 text-center text-base font-normal leading-6 text-brand transition hover:bg-brand-light active:scale-[0.99]"
         >
           {opt.emoji && <span className="mr-2">{opt.emoji}</span>}
           {opt.text}
