@@ -5,6 +5,7 @@ import { Footer } from '../components/Footer';
 import { getPlan } from '../data/plans';
 import { createCheckoutSession } from '../lib/checkout';
 import { useQuizStore } from '../state/quizStore';
+import { usePromoStore } from '../state/promoStore';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -14,6 +15,8 @@ export function CheckoutPage() {
   const plan = getPlan(params.get('plan'));
   const storedName = useQuizStore((s) => (s.answers.name as string) || '');
   const storedEmail = useQuizStore((s) => (s.answers.email as string) || '');
+  const promo = usePromoStore((s) => s.promo);
+  const promoPct = promo && promo.expiresAt > Date.now() ? promo.pct : 0;
 
   const [firstName, setFirstName] = useState(storedName.split(' ')[0] ?? '');
   const [lastName, setLastName] = useState(storedName.split(' ').slice(1).join(' '));
@@ -31,11 +34,14 @@ export function CheckoutPage() {
     const { redirectUrl } = await createCheckoutSession({
       planId: plan.id,
       customer: { firstName: firstName.trim(), lastName: lastName.trim(), email: email.trim() },
+      promoPct,
     });
     navigate(redirectUrl);
   }
 
   const discountPct = Math.round((1 - plan.price / plan.originalPrice) * 100);
+  const promoAmount = Math.round(plan.price * (promoPct / 100) * 100) / 100;
+  const total = Math.round((plan.price - promoAmount) * 100) / 100;
 
   return (
     <div className="min-h-screen bg-tint">
@@ -54,9 +60,15 @@ export function CheckoutPage() {
             <span className="text-muted">Discount -{discountPct}%</span>
             <span className="font-medium text-accent">-€{plan.originalPrice - plan.price}</span>
           </div>
+          {promoPct > 0 && (
+            <div className="flex justify-between py-1 text-sm">
+              <span className="text-muted">Spin the Wheel bonus -{promoPct}%</span>
+              <span className="font-medium text-accent">-€{promoAmount.toFixed(2)}</span>
+            </div>
+          )}
           <div className="flex justify-between border-t border-brand/10 pt-2">
             <span className="font-bold text-ink">TOTAL</span>
-            <span className="font-bold text-brand">€{plan.price}</span>
+            <span className="font-bold text-brand">€{total.toFixed(2)}</span>
           </div>
         </SectionCard>
 

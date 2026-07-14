@@ -1,25 +1,47 @@
 import { useEffect, useRef, useState } from 'react';
+import { usePromoStore } from '../state/promoStore';
 
 // Exit-intent discount wheel, matching the reference funnel's behavior:
 // triggers once per session when the mouse leaves via the top of the
 // viewport, spins to a guaranteed outcome, then shows a claim CTA.
+//
+// The big slices (-50%/-30%/-20%) and the sad-face slices are bait — real,
+// visible on the wheel to make spinning worth it — but the actual outcome
+// is capped at -15% and weighted so -5% is by far the most common result.
+// Only the discount actually offered ever gets treated as a winning index.
 const SLICES = ['😢', '-50%', '-10%', '-20%', '-30%', '-5%', '😢', '-30%', '-10%', '-5%', '-20%', '-15%'];
 const SLICE_DEG = 360 / SLICES.length;
-const WIN_LABEL = '-50%';
-const WIN_INDEX = SLICES.indexOf(WIN_LABEL);
+
+// index -> relative weight, restricted to -5%/-10%/-15% slices only.
+const WIN_WEIGHTS: Record<number, number> = { 5: 5, 9: 5, 2: 3, 8: 3, 11: 2 };
+const WEIGHTED_INDICES = Object.entries(WIN_WEIGHTS).flatMap(([index, weight]) =>
+  Array(weight).fill(Number(index))
+);
+
+function pickWinIndex(): number {
+  return WEIGHTED_INDICES[Math.floor(Math.random() * WEIGHTED_INDICES.length)];
+}
+
 // The pointer sits fixed at the top (0deg). A conic-gradient slice i spans
 // [i*SLICE_DEG, (i+1)*SLICE_DEG) clockwise from the top in the wheel's own
 // (unrotated) frame, so its center sits at i*SLICE_DEG + SLICE_DEG/2. To
 // bring that center under the pointer, the wheel must rotate by
 // (360 - center) degrees, plus full turns so the spin actually looks like
-// it travels rather than just resetting back to its start position.
-const WIN_SLICE_CENTER = WIN_INDEX * SLICE_DEG + SLICE_DEG / 2;
-const FINAL_ROTATION = 5 * 360 + (360 - WIN_SLICE_CENTER);
+// it travels rather than just resetting back to its start position. A
+// small random jitter (well inside the slice's half-width) keeps every spin
+// from looking identical without ever crossing into a neighboring slice.
+function rotationFor(index: number): number {
+  const center = index * SLICE_DEG + SLICE_DEG / 2;
+  const jitter = (Math.random() - 0.5) * (SLICE_DEG - 6);
+  return 5 * 360 + (360 - center) + jitter;
+}
 
 export function SpinWheelModal() {
   const [open, setOpen] = useState(false);
   const [spinning, setSpinning] = useState(false);
   const [won, setWon] = useState(false);
+  const [rotation, setRotation] = useState(0);
+  const [wonLabel, setWonLabel] = useState('');
   const shownRef = useRef(false);
 
   useEffect(() => {
@@ -33,8 +55,15 @@ export function SpinWheelModal() {
   }, []);
 
   function spin() {
+    const index = pickWinIndex();
+    const label = SLICES[index];
+    setWonLabel(label);
+    setRotation(rotationFor(index));
     setSpinning(true);
-    setTimeout(() => setWon(true), 5000);
+    setTimeout(() => {
+      setWon(true);
+      usePromoStore.getState().win(Number(label.replace(/[^0-9]/g, '')));
+    }, 5000);
   }
 
   function close() {
@@ -72,7 +101,7 @@ export function SpinWheelModal() {
                   background: `conic-gradient(${SLICES.map(
                     (_, i) => `${i % 2 === 0 ? 'var(--color-brand)' : 'var(--color-navy)'} ${i * SLICE_DEG}deg ${(i + 1) * SLICE_DEG}deg`
                   ).join(', ')})`,
-                  transform: spinning ? `rotate(${FINAL_ROTATION}deg)` : 'rotate(0deg)',
+                  transform: spinning ? `rotate(${rotation}deg)` : 'rotate(0deg)',
                   transitionProperty: 'transform',
                   transitionDuration: spinning ? '5s' : '0s',
                   transitionTimingFunction: 'cubic-bezier(0.44, -0.2, 0, 1.1)',
@@ -117,7 +146,8 @@ export function SpinWheelModal() {
           <>
             <h3 className="mb-3 text-xl font-bold text-ink">Congratulations!</h3>
             <p className="mb-4 text-ink">
-              You’ve won a <strong className="text-brand">50% discount</strong> on a Wellora diet plan!
+              You’ve won an extra <strong className="text-brand">{wonLabel.replace('-', '')} discount</strong> on
+              your Wellora plan!
             </p>
             <button
               onClick={close}
