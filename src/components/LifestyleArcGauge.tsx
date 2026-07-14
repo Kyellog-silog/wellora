@@ -12,7 +12,10 @@ function pointOnArc(fraction: number) {
 export function LifestyleArcGauge({ score }: { score: number }) {
   const fraction = Math.min(Math.max(score / 10, 0), 1);
   const end = pointOnArc(fraction);
-  const largeArc = fraction > 0.5 ? 1 : 0;
+  // The value arc always sweeps fraction*180deg (<=180), so it's never the
+  // "large" arc of the two possible paths between these two points — the
+  // large-arc-flag must stay 0, not toggle past the midpoint.
+  const largeArc = 0;
 
   return (
     <svg viewBox="0 0 120 70" className="mx-auto h-auto w-32">
