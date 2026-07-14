@@ -5,7 +5,16 @@ import { useEffect, useRef, useState } from 'react';
 // viewport, spins to a guaranteed outcome, then shows a claim CTA.
 const SLICES = ['😢', '-50%', '-10%', '-20%', '-30%', '-5%', '😢', '-30%', '-10%', '-5%', '-20%', '-15%'];
 const SLICE_DEG = 360 / SLICES.length;
-const FINAL_ROTATION = 1800; // multiple full spins, always settling on the same "-50%" slice
+const WIN_LABEL = '-50%';
+const WIN_INDEX = SLICES.indexOf(WIN_LABEL);
+// The pointer sits fixed at the top (0deg). A conic-gradient slice i spans
+// [i*SLICE_DEG, (i+1)*SLICE_DEG) clockwise from the top in the wheel's own
+// (unrotated) frame, so its center sits at i*SLICE_DEG + SLICE_DEG/2. To
+// bring that center under the pointer, the wheel must rotate by
+// (360 - center) degrees, plus full turns so the spin actually looks like
+// it travels rather than just resetting back to its start position.
+const WIN_SLICE_CENTER = WIN_INDEX * SLICE_DEG + SLICE_DEG / 2;
+const FINAL_ROTATION = 5 * 360 + (360 - WIN_SLICE_CENTER);
 
 export function SpinWheelModal() {
   const [open, setOpen] = useState(false);
@@ -61,7 +70,7 @@ export function SpinWheelModal() {
                 className="h-full w-full rounded-full border-4 border-white shadow-md"
                 style={{
                   background: `conic-gradient(${SLICES.map(
-                    (_, i) => `${i % 2 === 0 ? '#28A745' : '#0B7A5A'} ${i * SLICE_DEG}deg ${(i + 1) * SLICE_DEG}deg`
+                    (_, i) => `${i % 2 === 0 ? 'var(--color-brand)' : 'var(--color-navy)'} ${i * SLICE_DEG}deg ${(i + 1) * SLICE_DEG}deg`
                   ).join(', ')})`,
                   transform: spinning ? `rotate(${FINAL_ROTATION}deg)` : 'rotate(0deg)',
                   transitionProperty: 'transform',
@@ -74,7 +83,15 @@ export function SpinWheelModal() {
                   return (
                     <span
                       key={i}
-                      className="absolute left-1/2 top-1/2 text-xs font-bold text-white"
+                      // Fixed width + negative margins center the span on the
+                      // anchor point *before* the rotate/translate below runs,
+                      // so the rotate-out-rotate-back only has to handle
+                      // orientation, not also recentering the box. Without
+                      // this, longer labels ("-20%", "-30%") drift off-center
+                      // and their trailing characters land outside the wheel,
+                      // over the white modal background, where white text is
+                      // invisible — reading as "cut off".
+                      className="absolute left-1/2 top-1/2 -ml-5 -mt-2 w-10 text-center text-xs font-bold text-white"
                       style={{ transform: `rotate(${angle}deg) translate(0, -85px) rotate(${-angle}deg)` }}
                     >
                       {label}

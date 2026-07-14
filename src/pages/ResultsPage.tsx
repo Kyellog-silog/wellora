@@ -251,7 +251,7 @@ export function ResultsPage() {
         <div className="mx-auto mb-6 grid max-w-3xl grid-cols-1 gap-4 text-left text-sm text-ink sm:grid-cols-2 md:grid-cols-4">
           {BENEFIT_ROWS.map(([icon, label]) => (
             <div key={label} className="flex items-center gap-2">
-              <span className="text-muted">
+              <span className="text-muted" aria-hidden="true">
                 <Icon name={icon} />
               </span>
               <span>{label}</span>

@@ -15,6 +15,9 @@ dist-ssr
 # Internal research notes used to plan the rebuild — not part of the delivered product.
 research/
 
+# Internal engineering notes — not a client-facing deliverable (WRITEUP.md is).
+FRONTEND_REVIEW.md
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

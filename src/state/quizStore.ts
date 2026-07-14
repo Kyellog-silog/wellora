@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import type { Answers } from '../data/types';
+import { quizSteps } from '../data/quizSteps';
 
 const ANSWERS_KEY = 'wellora-quiz-answers';
 const INDEX_KEY = 'wellora-quiz-index';
@@ -16,7 +17,9 @@ function loadAnswers(): Answers {
 function loadIndex(): number {
   const raw = localStorage.getItem(INDEX_KEY);
   const n = raw ? parseInt(raw, 10) : 0;
-  return Number.isFinite(n) && n >= 0 ? n : 0;
+  const maxIndex = quizSteps.length - 1;
+  if (!Number.isFinite(n) || n < 0) return 0;
+  return Math.min(n, maxIndex);
 }
 
 interface QuizState {
@@ -26,7 +29,6 @@ interface QuizState {
   setAnswers: (values: Answers) => void;
   next: (max: number) => void;
   back: () => void;
-  goToIndex: (i: number) => void;
   reset: () => void;
 }
 
@@ -56,11 +58,6 @@ export const useQuizStore = create<QuizState>((set, get) => ({
     const stepIndex = Math.max(get().stepIndex - 1, 0);
     localStorage.setItem(INDEX_KEY, String(stepIndex));
     set({ stepIndex });
-  },
-
-  goToIndex: (i) => {
-    localStorage.setItem(INDEX_KEY, String(i));
-    set({ stepIndex: i });
   },
 
   reset: () => {

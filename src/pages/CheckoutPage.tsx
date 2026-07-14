@@ -23,7 +23,8 @@ export function CheckoutPage() {
 
   const valid = firstName.trim() && lastName.trim() && EMAIL_RE.test(email);
 
-  async function handleSubmit() {
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
     setTouched(true);
     if (!valid) return;
     setSubmitting(true);
@@ -60,24 +61,40 @@ export function CheckoutPage() {
         </SectionCard>
 
         <SectionCard title="Your details">
-          <div className="flex flex-col gap-3 text-left">
-            <Field label="First name" value={firstName} onChange={setFirstName} error={touched && !firstName.trim()} />
-            <Field label="Last name" value={lastName} onChange={setLastName} error={touched && !lastName.trim()} />
+          <form className="flex flex-col gap-3 text-left" onSubmit={handleSubmit} noValidate>
             <Field
+              id="checkout-first-name"
+              label="First name"
+              value={firstName}
+              onChange={setFirstName}
+              autoComplete="given-name"
+              error={touched && !firstName.trim() ? 'Please enter your first name.' : undefined}
+            />
+            <Field
+              id="checkout-last-name"
+              label="Last name"
+              value={lastName}
+              onChange={setLastName}
+              autoComplete="family-name"
+              error={touched && !lastName.trim() ? 'Please enter your last name.' : undefined}
+            />
+            <Field
+              id="checkout-email"
               label="Email address"
               value={email}
               onChange={setEmail}
               type="email"
-              error={touched && !EMAIL_RE.test(email)}
+              autoComplete="email"
+              error={touched && !EMAIL_RE.test(email) ? 'Please enter a valid email address.' : undefined}
             />
             <button
-              onClick={handleSubmit}
+              type="submit"
               disabled={submitting}
               className="mt-2 w-full rounded-xl bg-brand px-5 py-4 font-semibold text-white shadow-sm transition hover:bg-brand-dark disabled:opacity-60"
             >
               {submitting ? 'Processing…' : 'Complete order'}
             </button>
-          </div>
+          </form>
         </SectionCard>
 
         <SectionCard>
@@ -112,29 +129,45 @@ function SectionCard({ title, children }: { title?: string; children: React.Reac
 }
 
 function Field({
+  id,
   label,
   value,
   onChange,
   type = 'text',
+  autoComplete,
   error,
 }: {
+  id: string;
   label: string;
   value: string;
   onChange: (v: string) => void;
   type?: string;
-  error?: boolean;
+  autoComplete?: string;
+  error?: string;
 }) {
+  const errorId = `${id}-error`;
   return (
     <div>
-      <label className="mb-1 block text-sm font-medium text-ink/80">{label}</label>
+      <label htmlFor={id} className="mb-1 block text-sm font-medium text-ink/80">
+        {label}
+      </label>
       <input
+        id={id}
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
+        autoComplete={autoComplete}
+        aria-invalid={!!error}
+        aria-describedby={error ? errorId : undefined}
         className={`w-full rounded-xl border-2 bg-white px-4 py-3 text-ink outline-none focus:border-brand ${
           error ? 'border-accent' : 'border-brand/30'
         }`}
       />
+      {error && (
+        <p id={errorId} className="mt-1 text-sm text-accent">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

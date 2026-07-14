@@ -31,11 +31,19 @@ export function MultiChoiceStep({ step, onContinue }: Props) {
           <button
             key={opt.value}
             onClick={() => toggle(opt.value)}
+            aria-pressed={active}
             className={`w-full border border-brand text-center font-normal transition ${sizeClasses} ${
               active ? 'bg-brand text-white' : 'bg-white text-brand hover:bg-brand hover:text-white'
             }`}
           >
-            <input type="checkbox" checked={active} readOnly className="mr-2 align-middle" />
+            <input
+              type="checkbox"
+              checked={active}
+              readOnly
+              tabIndex={-1}
+              aria-hidden="true"
+              className="mr-2 align-middle"
+            />
             {opt.text}
           </button>
         );
