@@ -113,8 +113,10 @@ export function ResultsPage() {
   const goalDateStr = goalDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
   return (
-    <div className="min-h-screen bg-tint">
+    <div className="min-h-screen bg-white">
       <Header />
+
+      <div className="bg-tint">
       <main className="mx-auto w-full max-w-5xl px-5 py-8">
         <h1 className="mb-6 text-center text-2xl font-bold text-ink">Your results</h1>
 
@@ -183,10 +185,14 @@ export function ResultsPage() {
             </div>
           ))}
         </div>
-        <p className="mb-6 text-center text-xs text-muted">
+        <p className="mb-2 text-center text-xs text-muted">
           * — match indicator: how likely this particular inhibitor is to be blocking your weight loss.
         </p>
+      </main>
+      </div>
 
+      <div className="bg-white">
+      <main className="mx-auto w-full max-w-5xl px-5 py-8">
         <div className="mx-auto max-w-2xl">
           <div className="mb-4 rounded-xl bg-brand p-4 text-center text-white shadow-sm">
             <h3 className="mb-1 font-semibold">Well done!</h3>
@@ -271,9 +277,14 @@ export function ResultsPage() {
           ))}
         </div>
 
+      </main>
+      </div>
+
+      <div className="bg-tint">
+      <main className="mx-auto w-full max-w-5xl px-5 py-8">
         <h2 className="mb-1 text-center text-lg font-bold text-ink">How does it work?</h2>
         <p className="mb-4 text-center text-sm text-muted">Just place the order — we’ll take care of the rest!</p>
-        <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {HOW_IT_WORKS.map((step, i) => (
             <div key={step.title} className="flex items-start gap-3 text-left">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">
@@ -289,13 +300,17 @@ export function ResultsPage() {
             </div>
           ))}
         </div>
+      </main>
+      </div>
 
+      <div className="bg-white">
+      <main className="mx-auto w-full max-w-5xl px-5 py-8">
         <h2 className="mb-4 text-center text-lg font-bold text-ink">
           Join thousands of satisfied Wellora users!
         </h2>
         <div className="mb-2 grid grid-cols-1 gap-4 md:grid-cols-3">
           {RESULTS_TESTIMONIALS.map((t) => (
-            <div key={t.name} className="rounded-xl bg-white p-4 text-left shadow-sm">
+            <div key={t.name} className="rounded-xl border border-black/5 bg-white p-4 text-left shadow-sm">
               <div className="mb-1 flex items-center justify-between">
                 <span className="font-semibold text-ink">
                   {t.name} <span className="font-normal text-muted">{t.result}</span>
@@ -306,9 +321,9 @@ export function ResultsPage() {
             </div>
           ))}
         </div>
-        <p className="mb-8 text-center text-xs text-muted">For our users’ privacy, names have been changed.</p>
-
+        <p className="text-center text-xs text-muted">For our users’ privacy, names have been changed.</p>
       </main>
+      </div>
 
       <div className="bg-slate-800 py-10 text-center text-white">
         <div className="mx-auto max-w-2xl px-5">
@@ -361,10 +376,15 @@ export function ResultsPage() {
             </div>
           ))}
         </div>
+      </main>
 
-        <h2 className="mb-4 mt-10 text-center text-xl font-bold text-ink">Frequently asked questions</h2>
+      <div className="bg-tint">
+      <main className="mx-auto w-full max-w-5xl px-5 py-8">
+        <h2 className="mb-4 text-center text-xl font-bold text-ink">Frequently asked questions</h2>
         <Faq />
       </main>
+      </div>
+
       <Footer />
     </div>
   );

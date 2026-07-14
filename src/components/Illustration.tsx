@@ -62,12 +62,15 @@ export function Illustration({ name }: { name: IllustrationKey }) {
   }
 
   if (name === 'with-friends') {
+    // Side figures drawn first (smaller, set back); the lead figure drawn
+    // last so it reads clearly in front instead of all three merging
+    // into one indistinct shape.
     return (
       <svg viewBox="0 0 120 140" className="mx-auto h-auto w-full max-w-[110px]">
         <ellipse cx="60" cy="70" rx="55" ry="55" fill="var(--color-brand-light)" />
-        <PersonSilhouette cx={35} cy={65} r={10} color="#0C4D85" />
-        <PersonSilhouette cx={60} cy={55} r={13} color="#F4623A" />
-        <PersonSilhouette cx={85} cy={65} r={10} color="#28A745" />
+        <PersonSilhouette cx={26} cy={64} r={9} color="#0C4D85" />
+        <PersonSilhouette cx={94} cy={64} r={9} color="#28A745" />
+        <PersonSilhouette cx={60} cy={50} r={13} color="#F4623A" />
       </svg>
     );
   }
