@@ -43,13 +43,13 @@ excluded from the deliverable — see "decisions" below for why.
    exactly one function to replace with a real Stripe Checkout Session call. Submitting
    the order form resolves to a clearly-labeled demo confirmation page rather than
    hitting a nonexistent endpoint, so the full click-through never dead-ends and never
-   throws a console/network error. Full detail and a dedicated accessibility pass on
-   this exact page are in `FRONTEND_REVIEW.md`.
+   throws a console/network error.
 7. **Dynamic, per-user results visuals.** BMI, metabolic age, lifestyle score, calorie
    target, and water target are all computed in `src/lib/results.ts` from the
    answers the visitor actually gave in the quiz (age/height/weight/activity/etc.),
    not fixed placeholder numbers — matching the reference funnel's personalization,
    not just its layout.
+
 
 ## Decisions I made (and why)
 
@@ -80,17 +80,45 @@ excluded from the deliverable — see "decisions" below for why.
   (its priciest tier carries the same badge) — kept it rather than "fixing" it to the
   more common middle-tier pattern.
 
-## What I noticed while building (accessibility/code-quality pass)
+## What I noticed while building (a self-review pass)
 
-Documented in full, with rationale, in `FRONTEND_REVIEW.md`. Short version: found and
-fixed six real gaps in the checkout page and quiz option buttons (label/input
-association, missing `<form>`/Enter-to-submit, color-only error states, missing
-autocomplete, and decorative icons/checkboxes being exposed to screen readers without
-being hidden) — verified with a typecheck, a full rebuild, and a full 46-step +
-checkout click-through (`research/verify.js`) showing zero console errors before and
-after. Also noted three things I deliberately left as-is (a ~400-line results page,
-a single JS bundle with no route splitting, no automated test suite) with the reasoning
-for why they're not worth changing at this scope.
+Went through the frontend a second time specifically looking for things a careful
+reviewer would catch before I shipped, not just "does it look right." Found and fixed:
+
+- **Checkout form**: inputs had no `<label htmlFor>`/`id` pairing, no real `<form>`
+  (so pressing Enter did nothing), color-only error states with no visible text, and
+  no `autoComplete` hints. All fixed — labels are properly associated, Enter submits,
+  invalid fields show real error text wired via `aria-invalid`/`aria-describedby`, and
+  fields autofill.
+- **Decorative icons/checkboxes** (quiz option icons, the results-page benefit icons,
+  the multi-select checkbox glyph) were exposed to screen readers with no label,
+  sometimes doubled up against a button that already announces the same state. Hidden
+  from the accessibility tree; the multi-select buttons now expose selected/unselected
+  via `aria-pressed` instead.
+- **`quizStore`'s persisted step index wasn't bounds-checked** against the current quiz
+  length — harmless today, but a one-line clamp now prevents a returning visitor's
+  saved progress from pointing past the end of the array if the step count ever
+  changes between deploys. Also removed an unused `goToIndex` method that nothing
+  called.
+- **The metabolic-age comparison card** only rendered the *filled* portion of each bar
+  with no visible track behind it, so a mid-range value (e.g. 38/80) just looked like
+  unexplained blank space above two numbers rather than an obviously-proportional bar
+  chart. Added a visible track so the fill amount reads correctly at a glance.
+
+Deliberately left as-is: a ~400-line results page (splitting it would move complexity
+around, not reduce it, for a page that's rendered once and never reused), a single JS
+bundle with no route-based code splitting (total build is ~254 KB / 81 KB gzipped —
+small enough that per-route lazy-loading would add latency for no real payload win),
+and no automated test suite (a Playwright-driven full click-through catches the same
+class of regressions, faster, for a single-contributor 48-hour project).
+
+Also flagging rather than silently fixing: a Lighthouse mobile audit shows
+Performance 95 / Best Practices 100 / SEO 100 / Accessibility 92, with the one
+accessibility point loss being a real, known contrast shortfall — the brand green
+(`#28a745`) on white at 20px normal weight measures 3.13:1 against a 4.5:1 requirement.
+That's the same green chosen to exactly match the reference funnel's own accent color;
+changing it would fix the audit but break the color-fidelity this whole rebuild was
+scoped around. Noting it rather than deciding unilaterally which one wins.
 
 ## What I'd improve with more time / a real backend
 
