@@ -8,6 +8,7 @@ import { MetabolicAgeBars } from '../components/MetabolicAgeBars';
 import { LifestyleArcGauge } from '../components/LifestyleArcGauge';
 import { CalendarIllustration } from '../components/CalendarIllustration';
 import { Illustration } from '../components/Illustration';
+import { Icon, type IconKey } from '../components/Icon';
 import { RichText } from '../components/RichText';
 import { Faq } from '../components/Faq';
 import {
@@ -41,15 +42,15 @@ const INHIBITORS = [
   },
 ];
 
-const BENEFIT_ROWS: [string, string][] = [
-  ['⚖️', 'Lose the extra weight'],
-  ['✅', 'Feel better'],
-  ['💧', 'Shed excess water weight'],
-  ['💪', 'Tone your muscles'],
-  ['🧹', 'Flush out toxins'],
-  ['☕', 'Have more energy'],
-  ['📈', 'Improve your health'],
-  ['❤️', 'More vitality and confidence'],
+const BENEFIT_ROWS: [IconKey, string][] = [
+  ['scale', 'Lose the extra weight'],
+  ['checklist', 'Feel better'],
+  ['water-drop', 'Shed excess water weight'],
+  ['muscle', 'Tone your muscles'],
+  ['no-pills', 'Flush out toxins'],
+  ['coffee-cup', 'Have more energy'],
+  ['heart-rate', 'Improve your health'],
+  ['hand-heart', 'More vitality and confidence'],
 ];
 
 const EBOOK_ITEMS = [
@@ -246,17 +247,17 @@ export function ResultsPage() {
             </p>
           </div>
         </div>
-        <Card>
-          <p className="mb-3 text-center text-sm font-semibold text-ink">Plus:</p>
-          <div className="mx-auto grid max-w-3xl grid-cols-1 gap-3 text-left text-sm text-ink sm:grid-cols-2 md:grid-cols-4">
-            {BENEFIT_ROWS.map(([icon, label]) => (
-              <div key={label} className="flex items-center gap-2">
-                <span className="text-lg">{icon}</span>
-                <span>{label}</span>
-              </div>
-            ))}
-          </div>
-        </Card>
+        <p className="mb-4 text-center text-sm font-semibold text-ink">Plus:</p>
+        <div className="mx-auto mb-6 grid max-w-3xl grid-cols-1 gap-4 text-left text-sm text-ink sm:grid-cols-2 md:grid-cols-4">
+          {BENEFIT_ROWS.map(([icon, label]) => (
+            <div key={label} className="flex items-center gap-2">
+              <span className="text-muted">
+                <Icon name={icon} />
+              </span>
+              <span>{label}</span>
+            </div>
+          ))}
+        </div>
 
         <p className="mb-6 mt-6 text-center text-sm font-bold text-ink">
           AND WHAT’S MORE, NO ONE WILL BELIEVE YOU’VE ONLY BEEN DIETING{' '}
