@@ -21,7 +21,7 @@ import {
   metabolicAge,
   projectedGoalDate,
 } from '../lib/results';
-import { PLANS } from '../data/plans';
+import { PLANS, PROMO_END_DATE } from '../data/plans';
 
 const INHIBITORS = [
   {
@@ -308,41 +308,50 @@ export function ResultsPage() {
         </div>
         <p className="mb-8 text-center text-xs text-muted">For our users’ privacy, names have been changed.</p>
 
-        <div className="mx-auto max-w-2xl">
-          <Card>
-            <h3 className="mb-1 font-semibold text-brand">100% satisfaction guarantee</h3>
-            <p className="text-sm text-muted">
-              If you’re not happy with your results in the first month of using Wellora, we’ll refund 100% of
-              what you paid — no questions asked.
-            </p>
-          </Card>
-        </div>
+      </main>
 
-        <h2 className="mb-4 mt-8 text-center text-xl font-bold text-ink">Choose your plan</h2>
+      <div className="bg-slate-800 py-10 text-center text-white">
+        <div className="mx-auto max-w-2xl px-5">
+          <h3 className="mb-3 text-lg font-bold">100% satisfaction guarantee</h3>
+          <p className="text-slate-200">
+            If you’re not happy with your results in the first month of using Wellora, we’ll refund 100% of
+            what you paid — no questions asked.
+          </p>
+        </div>
+      </div>
+
+      <main className="mx-auto w-full max-w-5xl px-5 py-8">
+        <h2 className="mb-4 mt-4 text-center text-xl font-bold text-ink">Choose your plan</h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {PLANS.map((plan) => (
             <div
               key={plan.id}
-              className={`flex flex-col rounded-2xl border-2 bg-white p-5 shadow-sm ${
-                plan.highlighted ? 'border-brand' : 'border-brand/20'
-              }`}
+              className="relative flex flex-col rounded-2xl p-5 text-ink shadow-sm"
+              style={{ backgroundColor: plan.bgColor }}
             >
-              {plan.highlighted && (
-                <span className="mb-2 inline-block w-fit rounded-full bg-brand px-3 py-1 text-xs font-bold text-white">
-                  MOST POPULAR
+              {plan.recommended && (
+                <span className="absolute -top-3 left-1/2 w-fit -translate-x-1/2 rounded-full bg-brand px-3 py-1 text-xs font-bold text-white">
+                  RECOMMENDED
                 </span>
               )}
-              <h3 className="text-lg font-bold text-ink">{plan.name}</h3>
-              <p className="mb-2 text-sm text-muted">{plan.description}</p>
-              <div className="mb-3 flex items-baseline gap-2">
-                <span className="text-sm text-muted-light line-through">€{plan.originalPrice}</span>
-                <span className="text-2xl font-bold text-brand">€{plan.price}</span>
-              </div>
-              <ul className="mb-4 list-inside list-disc text-sm text-muted">
-                {plan.features.map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
+              <h3 className="text-center text-lg font-bold text-ink">{plan.name}</h3>
+              <p className="mb-2 text-center text-2xl">
+                <span className="text-muted-light line-through">€{plan.originalPrice}</span>{' '}
+                <span className="font-bold">€{plan.price}</span>
+              </p>
+              <p className="mb-2 text-center text-sm font-bold text-warning">
+                Offer valid until: {PROMO_END_DATE}
+              </p>
+              <p className="mb-2 text-sm">{plan.description}</p>
+              <p className="mb-2 text-sm">
+                <strong>{plan.recipeCount} tasty recipes</strong>, each with ingredient weights calculated to
+                fit your needs
+              </p>
+              {plan.features.map((f) => (
+                <p key={f} className="mb-4 text-sm font-bold">
+                  {f}
+                </p>
+              ))}
               <button
                 onClick={() => navigate(`/checkout?plan=${plan.id}`)}
                 className="mt-auto w-full rounded-xl bg-brand px-5 py-3 font-semibold text-white transition hover:bg-brand-dark"
