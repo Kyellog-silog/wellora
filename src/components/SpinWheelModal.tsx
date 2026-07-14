@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { usePromoStore } from '../state/promoStore';
 
 // Exit-intent discount wheel, matching the reference funnel's behavior:
 // triggers once per session when the mouse leaves via the top of the
-// viewport, spins to a guaranteed outcome, then shows a claim CTA.
+// viewport, spins to a guaranteed outcome, then shows a claim CTA. Only
+// armed on the results page — that's "the end" of the funnel, where a
+// visitor who's about to leave without picking a plan is worth catching.
+// It must never fire mid-quiz, before there's even a plan to discount.
 //
 // The big slices (-50%/-30%/-20%) and the sad-face slices are bait — real,
 // visible on the wheel to make spinning worth it — but the actual outcome
@@ -43,8 +47,11 @@ export function SpinWheelModal() {
   const [rotation, setRotation] = useState(0);
   const [wonLabel, setWonLabel] = useState('');
   const shownRef = useRef(false);
+  const { pathname } = useLocation();
 
   useEffect(() => {
+    if (pathname !== '/results') return;
+
     function onMouseLeave(e: MouseEvent) {
       if (shownRef.current || e.clientY > 10) return;
       shownRef.current = true;
@@ -52,7 +59,7 @@ export function SpinWheelModal() {
     }
     document.documentElement.addEventListener('mouseleave', onMouseLeave);
     return () => document.documentElement.removeEventListener('mouseleave', onMouseLeave);
-  }, []);
+  }, [pathname]);
 
   function spin() {
     const index = pickWinIndex();
