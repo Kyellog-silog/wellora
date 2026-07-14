@@ -3,8 +3,14 @@ import { useNavigate } from 'react-router-dom';
 import { useQuizStore } from '../state/quizStore';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
+import { BmiGaugeBar } from '../components/BmiGaugeBar';
+import { LifestyleArcGauge } from '../components/LifestyleArcGauge';
+import { CalendarIllustration } from '../components/CalendarIllustration';
+import { Illustration } from '../components/Illustration';
+import { RichText } from '../components/RichText';
 import {
   bmiCategory,
+  bmiCategoryColor,
   calcBmi,
   dailyCalorieTarget,
   dailyWaterTargetMl,
@@ -17,20 +23,66 @@ import { PLANS } from '../data/plans';
 
 const INHIBITORS = [
   {
-    pct: 93,
+    pct: 95,
     title: 'Getting your calorie intake wrong',
     body: "The secret is a moderate, sustainable calorie deficit. Eating too little triggers hunger and snacking, and slows your metabolism down. Don't skip meals — make sure your body gets enough fuel.",
   },
   {
-    pct: 91,
+    pct: 92,
     title: 'Blood sugar spikes',
     body: 'Big swings in blood sugar come from high-glycemic foods — sweets, juice, soda, fast food, alcohol. Keeping levels steady curbs cravings, boosts energy, and improves sleep.',
   },
   {
-    pct: 89,
+    pct: 90,
     title: 'Not drinking enough water',
     body: 'The body often confuses thirst with hunger. Counterintuitively, drinking too little water leads to water retention — and weight gain.',
   },
+];
+
+const BENEFIT_ROWS: [string, string][] = [
+  ['⚖️', 'Lose the extra weight'],
+  ['✅', 'Feel better'],
+  ['💧', 'Shed excess water weight'],
+  ['💪', 'Tone your muscles'],
+  ['🧹', 'Flush out toxins'],
+  ['☕', 'Have more energy'],
+  ['📈', 'Improve your health'],
+  ['❤️', 'More vitality and confidence'],
+];
+
+const EBOOK_ITEMS = [
+  'A custom plan of **4 tasty meals a day** for **14, 30, or 60 days**, with **excluded ingredients and the right calorie content** for your goal already worked out.',
+  '**Easy-to-make recipes** with precisely calculated ingredient weights.',
+  '**A personalized workout plan** based on your ability and preferences.',
+  '**Practical tips** for staying on track in unusual situations — traveling, a party, and so on.',
+  '**Recommendations** for supplements that can speed up and support reaching your goals.',
+  '**A weekly shopping list**, so you can quickly and easily buy everything you need.',
+  '**A self-tracking journal** to monitor your own progress.',
+];
+
+const HOW_IT_WORKS = [
+  { icon: '📅', title: 'Choose your plan', body: 'Pick a 14, 30, or 60-day plan and give us your delivery details.' },
+  {
+    icon: '📋',
+    title: 'Personalization',
+    body: 'Based on the quiz you just completed, we calculate your plan’s calorie content and build meals around your preferences and needs.',
+  },
+  {
+    icon: '🚫',
+    title: 'Excluded ingredients',
+    body: 'You won’t eat anything you don’t want or don’t like — we swap out excluded ingredients for others that still fit your goal.',
+  },
+  {
+    icon: '📬',
+    title: 'Plan delivery',
+    body: 'Your personalized plan is ready 1-2 business days after ordering, sent as an eBook to the email address you provide.',
+  },
+];
+
+const RESULTS_TESTIMONIALS = [
+  { name: 'Giulia', result: '-6 kg in 2 months', quote: 'I don’t believe in miracle diets — I’ve tried everything and paid for it with my health. With Wellora I reached my goal and feel great and in tune with my body, without a monotonous life of yogurt and fruit like other diets. I wasn’t hungry for a single moment!' },
+  { name: 'Davide', result: '-5 kg in 1 month', quote: 'I gained 8kg during the pandemic and started looking for ready-made diets online. I found very few, and even spent over €100. When I found this and saw the price for the training and diet plan, I couldn’t believe it. I bought it out of curiosity for one month — lost 5kg right after. Still on it 5 months later.' },
+  { name: 'Chiara', result: '-10 kg in 2 months', quote: 'One word: finally. I knew losing weight wouldn’t be easy, but from the moment I tried Wellora everything went smoothly. Simple recipes, simple rules, simple ingredients. The weight from lockdown is gone, and I actually enjoy cooking now — a real, lasting change for me.' },
 ];
 
 export function ResultsPage() {
@@ -71,75 +123,200 @@ export function ResultsPage() {
         </div>
 
         <Card>
-          <h2 className="mb-1 font-semibold text-ink">Your current BMI</h2>
-          <p className="mb-1 text-3xl font-bold text-brand">{bmi.toFixed(1)}</p>
-          <p className="mb-2 text-sm font-medium text-accent">{bmiCategory(bmi)}</p>
+          <h2 className="mb-3 font-semibold text-ink">Your current BMI</h2>
+          <BmiGaugeBar bmi={bmi} />
+          <p className="mb-1 mt-3 text-3xl font-bold text-ink">{bmi.toFixed(1)}</p>
+          <p className="mb-2 text-sm font-bold" style={{ color: bmiCategoryColor(bmi) }}>
+            {bmiCategory(bmi)}
+          </p>
+          <p className="mb-2 text-sm text-muted">
+            At your age and height, a healthy weight is between {minW} and {maxW} kg.
+          </p>
+          <p className="text-sm text-navy">BMI (Body Mass Index) is the basic measure of body weight.</p>
+        </Card>
+
+        <Card>
+          <h2 className="mb-3 font-semibold text-ink">Your metabolic age</h2>
+          <div className="mb-3 flex justify-center gap-3">
+            <span className="rounded-full bg-warning px-4 py-1.5 text-sm font-semibold text-white">
+              Metabolic age
+            </span>
+            <span className="rounded-full bg-navy px-4 py-1.5 text-sm font-semibold text-white">Real age</span>
+          </div>
+          <div className="mb-2 flex justify-center gap-8 text-2xl font-bold text-ink">
+            <span>{metaAge}</span>
+            <span>{age}</span>
+          </div>
           <p className="text-sm text-muted">
-            At your age and height, a healthy weight range is between {minW} and {maxW} kg.
+            Metabolic age reflects how healthy your body is relative to your real age.
           </p>
         </Card>
 
         <Card>
-          <h2 className="mb-1 font-semibold text-ink">Your metabolic age</h2>
-          <div className="flex items-center justify-between text-sm text-muted">
-            <span>Metabolic age: <strong className="text-ink">{metaAge}</strong></span>
-            <span>Real age: <strong className="text-ink">{age}</strong></span>
-          </div>
-        </Card>
-
-        <Card>
           <h2 className="mb-1 font-semibold text-ink">Healthy lifestyle score</h2>
-          <p className="mb-1 text-2xl font-bold text-brand">{score} / 10</p>
+          <LifestyleArcGauge score={score} />
           <p className="text-sm text-muted">The higher the score, the healthier your current habits.</p>
         </Card>
 
         <div className="mb-6 grid grid-cols-2 gap-3">
           <Card>
-            <h3 className="mb-1 text-sm font-semibold text-ink/70">Daily calorie target</h3>
+            <h3 className="mb-1 text-sm font-semibold text-muted">Daily calorie target</h3>
             <p className="text-xl font-bold text-brand">{calories} kcal</p>
           </Card>
           <Card>
-            <h3 className="mb-1 text-sm font-semibold text-ink/70">Daily water target</h3>
+            <h3 className="mb-1 text-sm font-semibold text-muted">Daily water target</h3>
             <p className="text-xl font-bold text-brand">{water} ml</p>
           </Card>
         </div>
 
-        <h2 className="mb-3 mt-8 text-lg font-bold text-ink">
+        <h2 className="mb-1 mt-8 text-center text-lg font-bold text-warning">
           {name}, here are your biggest obstacles to losing weight
         </h2>
-        <div className="mb-6 flex flex-col gap-3">
+        <p className="mb-3 text-center text-sm text-warning">(the so-called weight-loss inhibitors)</p>
+        <div className="mb-2 flex flex-col gap-3">
           {INHIBITORS.map((inh, i) => (
-            <div key={inh.title} className="rounded-xl border-l-4 border-accent bg-white p-4 shadow-sm text-left">
-              <div className="mb-1 flex items-center gap-2">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent text-xs font-bold text-white">
-                  {i + 1}
-                </span>
-                <span className="text-sm font-bold text-accent">{inh.pct}% match</span>
+            <div key={inh.title} className="rounded-xl bg-warning p-4 text-left text-white shadow-sm">
+              <div className="mb-1 flex items-center justify-between">
+                <span className="text-2xl font-bold">{i + 1}</span>
+                <span className="text-sm font-bold">{inh.pct}% *</span>
               </div>
-              <h3 className="mb-1 font-semibold text-ink">{inh.title}</h3>
-              <p className="text-sm text-muted">{inh.body}</p>
+              <h3 className="mb-1 font-semibold">{inh.title}</h3>
+              <p className="mb-2 text-sm opacity-90">{inh.body}</p>
+              <p className="text-sm font-semibold">
+                In your case: {inh.title.includes('calorie') ? `${calories} kcal/day.` : inh.title.includes('water') ? `${water} ml/day.` : 'this applies to you.'}
+              </p>
+            </div>
+          ))}
+        </div>
+        <p className="mb-6 text-xs text-muted">
+          * — match indicator: how likely this particular inhibitor is to be blocking your weight loss.
+        </p>
+
+        <div className="mb-4 rounded-xl bg-brand p-4 text-center text-white shadow-sm">
+          <h3 className="mb-1 font-semibold">Well done!</h3>
+          <p className="text-sm">
+            Losing weight isn’t easy, but you’re on the right track. Only <strong>1 in 8</strong> people make
+            it this far — don’t give up, we’re here to help.
+          </p>
+        </div>
+
+        <Card>
+          <p className="mb-1 text-2xl font-bold text-brand">94%</p>
+          <p className="text-sm text-muted">
+            of people like you reached their goal <span className="text-navy">in under 4 weeks</span>.
+          </p>
+        </Card>
+
+        <p className="mb-3 mt-8 text-center text-sm text-ink">
+          <span className="underline">Our advice:</span> use the Wellora diet &amp; training program
+        </p>
+        <Card>
+          <div className="flex items-center gap-4">
+            <CalendarIllustration date={goalDate} />
+            <p className="text-base text-ink">
+              With the Wellora diet &amp; training program you could reach {targetWeight} kg of weight by{' '}
+              <span className="font-semibold text-brand">{goalDateStr}</span>!
+            </p>
+          </div>
+        </Card>
+
+        <h2 className="mb-4 mt-8 text-center text-lg font-bold text-ink">
+          From your very first month using Wellora:
+        </h2>
+        <div className="mb-4 grid grid-cols-3 gap-2 text-center">
+          <div>
+            <Illustration name="on-scale" />
+            <p className="mt-2 text-xs font-bold text-ink">
+              LOSE <span className="text-warning">5 TO 10 KG</span>
+            </p>
+          </div>
+          <div>
+            <Illustration name="at-mirror" />
+            <p className="mt-2 text-xs font-bold text-ink">
+              FIT INTO CLOTHES <span className="text-warning">2 SIZES SMALLER</span>
+            </p>
+          </div>
+          <div>
+            <Illustration name="with-friends" />
+            <p className="mt-2 text-xs font-bold text-ink">
+              <span className="text-warning">MAKE FRIENDS, FAMILY, AND NEIGHBORS JEALOUS</span>
+            </p>
+          </div>
+        </div>
+        <Card>
+          <p className="mb-3 text-sm font-semibold text-ink">Plus:</p>
+          <div className="grid grid-cols-2 gap-3 text-left text-sm text-ink">
+            {BENEFIT_ROWS.map(([icon, label]) => (
+              <div key={label} className="flex items-center gap-2">
+                <span className="text-lg">{icon}</span>
+                <span>{label}</span>
+              </div>
+            ))}
+          </div>
+        </Card>
+
+        <p className="mb-6 mt-6 text-center text-sm font-bold text-ink">
+          AND WHAT’S MORE, NO ONE WILL BELIEVE YOU’VE ONLY BEEN DIETING{' '}
+          <span className="text-warning">FOR ONE MONTH!</span>
+        </p>
+
+        <h2 className="mb-3 text-center text-lg font-bold text-ink">
+          In the Wellora eBook prepared just for you, you’ll get:
+        </h2>
+        <div className="mb-6 flex flex-col gap-3">
+          {EBOOK_ITEMS.map((item) => (
+            <div key={item} className="flex items-start gap-3 rounded-xl bg-slate-200/70 p-4 text-left text-sm text-ink">
+              <span className="text-brand">✅</span>
+              <p>
+                <RichText text={item} />
+              </p>
             </div>
           ))}
         </div>
 
-        <Card>
-          <p className="mb-1 text-sm text-muted">
-            Losing weight isn’t easy, but you’re on the right track. Only 1 in 8 people make it this far —
-            don’t give up, we’re here to help.
-          </p>
-          <p className="text-2xl font-bold text-brand">94%</p>
-          <p className="text-sm text-muted">of people like you reached their goal in under 4 weeks.</p>
-        </Card>
+        <h2 className="mb-1 text-center text-lg font-bold text-ink">How does it work?</h2>
+        <p className="mb-4 text-center text-sm text-muted">Just place the order — we’ll take care of the rest!</p>
+        <div className="mb-6 flex flex-col gap-4">
+          {HOW_IT_WORKS.map((step, i) => (
+            <div key={step.title} className="flex items-start gap-3 text-left">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">
+                {i + 1}
+              </span>
+              <div>
+                <p className="mb-1 text-sm font-bold text-ink">
+                  <span className="mr-1">{step.icon}</span>
+                  {step.title.toUpperCase()}
+                </p>
+                <p className="text-sm text-muted">{step.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <h2 className="mb-4 text-center text-lg font-bold text-ink">
+          Join thousands of satisfied Wellora users!
+        </h2>
+        <div className="mb-2 flex flex-col gap-4">
+          {RESULTS_TESTIMONIALS.map((t) => (
+            <div key={t.name} className="rounded-xl bg-white p-4 text-left shadow-sm">
+              <div className="mb-1 flex items-center justify-between">
+                <span className="font-semibold text-ink">
+                  {t.name} <span className="font-normal text-muted">{t.result}</span>
+                </span>
+                <span aria-hidden>⭐⭐⭐⭐⭐</span>
+              </div>
+              <p className="text-sm text-muted">{t.quote}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mb-8 text-xs text-muted">For our users’ privacy, names have been changed.</p>
 
         <Card>
-          <p className="mb-2 text-sm font-semibold text-ink">
-            With a Wellora diet &amp; training plan, you could reach {targetWeight} kg by {goalDateStr}!
+          <h3 className="mb-1 font-semibold text-brand">100% satisfaction guarantee</h3>
+          <p className="text-sm text-muted">
+            If you’re not happy with your results in the first month of using Wellora, we’ll refund 100% of
+            what you paid — no questions asked.
           </p>
-          <ul className="list-inside list-disc text-sm text-muted">
-            <li>Lose 5–10 kg in your first month</li>
-            <li>Start fitting into clothes 2 sizes smaller</li>
-            <li>More energy, better sleep, fewer cravings</li>
-          </ul>
         </Card>
 
         <h2 className="mb-4 mt-8 text-center text-xl font-bold text-ink">Choose your plan</h2>

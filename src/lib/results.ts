@@ -15,7 +15,16 @@ export function bmiCategory(bmi: number): string {
   if (bmi < 18.5) return 'Underweight';
   if (bmi < 25) return 'Healthy range';
   if (bmi < 30) return 'Overweight';
-  return 'Obese range';
+  if (bmi < 35) return 'Obese (class I)';
+  if (bmi < 40) return 'Obese (class II)';
+  return 'Obese (class III)';
+}
+
+export function bmiCategoryColor(bmi: number): string {
+  if (bmi < 18.5) return '#eab308';
+  if (bmi < 25) return '#22c55e';
+  if (bmi < 30) return '#f97316';
+  return '#dc2626';
 }
 
 export function healthyWeightRange(heightCm: number): [number, number] {

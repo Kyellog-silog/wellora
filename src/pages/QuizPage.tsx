@@ -3,7 +3,6 @@ import { quizSteps, TOTAL_STEPS } from '../data/quizSteps';
 import { useQuizStore } from '../state/quizStore';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
-import { ProgressBar } from '../components/ProgressBar';
 import { ChoiceStep } from '../components/steps/ChoiceStep';
 import { MultiChoiceStep } from '../components/steps/MultiChoiceStep';
 import { AgreeStep } from '../components/steps/AgreeStep';
@@ -105,7 +104,6 @@ export function QuizPage() {
   return (
     <div className="flex min-h-screen flex-col bg-tint">
       <Header onBack={stepIndex > 0 && step.kind !== 'loading' ? back : undefined} />
-      <ProgressBar current={stepIndex} total={TOTAL_STEPS} />
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-[15px] py-8">
         {step.kind !== 'info' && step.kind !== 'testimonials' && (
           <>
