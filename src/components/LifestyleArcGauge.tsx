@@ -27,7 +27,7 @@ export function LifestyleArcGauge({ score }: { score: number }) {
         <path
           d={`M ${CX - R} ${CY} A ${R} ${R} 0 ${largeArc} 1 ${end.x} ${end.y}`}
           fill="none"
-          stroke="#dc2626"
+          stroke="#CB0000"
           strokeWidth="10"
           strokeLinecap="round"
         />

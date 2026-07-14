@@ -4,10 +4,12 @@ import { useQuizStore } from '../state/quizStore';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { BmiGaugeBar } from '../components/BmiGaugeBar';
+import { MetabolicAgeBars } from '../components/MetabolicAgeBars';
 import { LifestyleArcGauge } from '../components/LifestyleArcGauge';
 import { CalendarIllustration } from '../components/CalendarIllustration';
 import { Illustration } from '../components/Illustration';
 import { RichText } from '../components/RichText';
+import { Faq } from '../components/Faq';
 import {
   bmiCategory,
   bmiCategoryColor,
@@ -137,17 +139,8 @@ export function ResultsPage() {
 
         <Card>
           <h2 className="mb-3 font-semibold text-ink">Your metabolic age</h2>
-          <div className="mb-3 flex justify-center gap-3">
-            <span className="rounded-full bg-warning px-4 py-1.5 text-sm font-semibold text-white">
-              Metabolic age
-            </span>
-            <span className="rounded-full bg-navy px-4 py-1.5 text-sm font-semibold text-white">Real age</span>
-          </div>
-          <div className="mb-2 flex justify-center gap-8 text-2xl font-bold text-ink">
-            <span>{metaAge}</span>
-            <span>{age}</span>
-          </div>
-          <p className="text-sm text-muted">
+          <MetabolicAgeBars metabolicAge={metaAge} realAge={age} />
+          <p className="mt-2 text-sm text-muted">
             Metabolic age reflects how healthy your body is relative to your real age.
           </p>
         </Card>
@@ -211,10 +204,10 @@ export function ResultsPage() {
           <span className="underline">Our advice:</span> use the Wellora diet &amp; training program
         </p>
         <Card>
-          <div className="flex items-center gap-4">
-            <CalendarIllustration date={goalDate} />
-            <p className="text-base text-ink">
-              With the Wellora diet &amp; training program you could reach {targetWeight} kg of weight by{' '}
+          <div className="flex flex-col items-center gap-4 sm:flex-row">
+            <CalendarIllustration date={goalDate} note={`${name}: ${targetWeight} kg`} />
+            <p className="text-center text-2xl font-light text-ink sm:text-left">
+              With the Wellora diet &amp; training program you can reach {targetWeight} kg already{' '}
               <span className="font-semibold text-brand">{goalDateStr}</span>!
             </p>
           </div>
@@ -353,6 +346,9 @@ export function ResultsPage() {
             </div>
           ))}
         </div>
+
+        <h2 className="mb-4 mt-10 text-center text-xl font-bold text-ink">Frequently asked questions</h2>
+        <Faq />
       </main>
       <Footer />
     </div>
