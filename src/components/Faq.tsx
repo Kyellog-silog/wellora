@@ -65,7 +65,7 @@ const FAQ_ITEMS: { q: string; a: React.ReactNode }[] = [
 
 export function Faq() {
   return (
-    <div className="mx-auto flex max-w-md flex-col gap-2">
+    <div className="mx-auto flex max-w-2xl flex-col gap-2">
       {FAQ_ITEMS.map((item) => (
         <details key={item.q} className="group rounded border border-brand/30 bg-white">
           <summary className="cursor-pointer list-none px-4 py-3 text-center text-sm font-medium text-brand marker:content-none">

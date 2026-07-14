@@ -115,43 +115,45 @@ export function ResultsPage() {
   return (
     <div className="min-h-screen bg-tint">
       <Header />
-      <main className="mx-auto w-full max-w-md px-5 py-8">
+      <main className="mx-auto w-full max-w-5xl px-5 py-8">
         <h1 className="mb-6 text-center text-2xl font-bold text-ink">Your results</h1>
 
-        <div className="mb-6 grid grid-cols-3 gap-3 text-center">
+        <div className="mx-auto mb-6 grid max-w-2xl grid-cols-3 gap-3 text-center">
           <StatTile label="Age" value={String(age)} />
           <StatTile label="Height (cm)" value={String(height)} />
           <StatTile label="Weight (kg)" value={String(weight)} />
         </div>
 
-        <Card>
-          <h2 className="mb-3 font-semibold text-ink">Your current BMI</h2>
-          <BmiGaugeBar bmi={bmi} />
-          <p className="mb-1 mt-3 text-3xl font-bold text-ink">{bmi.toFixed(1)}</p>
-          <p className="mb-2 text-sm font-bold" style={{ color: bmiCategoryColor(bmi) }}>
-            {bmiCategory(bmi)}
-          </p>
-          <p className="mb-2 text-sm text-muted">
-            At your age and height, a healthy weight is between {minW} and {maxW} kg.
-          </p>
-          <p className="text-sm text-navy">BMI (Body Mass Index) is the basic measure of body weight.</p>
-        </Card>
+        <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <Card>
+            <h2 className="mb-3 font-semibold text-ink">Your current BMI</h2>
+            <BmiGaugeBar bmi={bmi} />
+            <p className="mb-1 mt-3 text-3xl font-bold text-ink">{bmi.toFixed(1)}</p>
+            <p className="mb-2 text-sm font-bold" style={{ color: bmiCategoryColor(bmi) }}>
+              {bmiCategory(bmi)}
+            </p>
+            <p className="mb-2 text-sm text-muted">
+              At your age and height, a healthy weight is between {minW} and {maxW} kg.
+            </p>
+            <p className="text-sm text-navy">BMI (Body Mass Index) is the basic measure of body weight.</p>
+          </Card>
 
-        <Card>
-          <h2 className="mb-3 font-semibold text-ink">Your metabolic age</h2>
-          <MetabolicAgeBars metabolicAge={metaAge} realAge={age} />
-          <p className="mt-2 text-sm text-muted">
-            Metabolic age reflects how healthy your body is relative to your real age.
-          </p>
-        </Card>
+          <Card>
+            <h2 className="mb-3 font-semibold text-ink">Your metabolic age</h2>
+            <MetabolicAgeBars metabolicAge={metaAge} realAge={age} />
+            <p className="mt-2 text-sm text-muted">
+              Metabolic age reflects how healthy your body is relative to your real age.
+            </p>
+          </Card>
 
-        <Card>
-          <h2 className="mb-1 font-semibold text-ink">Healthy lifestyle score</h2>
-          <LifestyleArcGauge score={score} />
-          <p className="text-sm text-muted">The higher the score, the healthier your current habits.</p>
-        </Card>
+          <Card>
+            <h2 className="mb-1 font-semibold text-ink">Healthy lifestyle score</h2>
+            <LifestyleArcGauge score={score} />
+            <p className="text-sm text-muted">The higher the score, the healthier your current habits.</p>
+          </Card>
+        </div>
 
-        <div className="mb-6 grid grid-cols-2 gap-3">
+        <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
           <Card>
             <h3 className="mb-1 text-sm font-semibold text-muted">Daily calorie target</h3>
             <p className="text-xl font-bold text-brand">{calories} kcal</p>
@@ -166,7 +168,7 @@ export function ResultsPage() {
           {name}, here are your biggest obstacles to losing weight
         </h2>
         <p className="mb-3 text-center text-sm text-warning">(the so-called weight-loss inhibitors)</p>
-        <div className="mb-2 flex flex-col gap-3">
+        <div className="mb-2 grid grid-cols-1 gap-4 md:grid-cols-3">
           {INHIBITORS.map((inh, i) => (
             <div key={inh.title} className="rounded-xl bg-warning p-4 text-left text-white shadow-sm">
               <div className="mb-1 flex items-center justify-between">
@@ -181,42 +183,44 @@ export function ResultsPage() {
             </div>
           ))}
         </div>
-        <p className="mb-6 text-xs text-muted">
+        <p className="mb-6 text-center text-xs text-muted">
           * — match indicator: how likely this particular inhibitor is to be blocking your weight loss.
         </p>
 
-        <div className="mb-4 rounded-xl bg-brand p-4 text-center text-white shadow-sm">
-          <h3 className="mb-1 font-semibold">Well done!</h3>
-          <p className="text-sm">
-            Losing weight isn’t easy, but you’re on the right track. Only <strong>1 in 8</strong> people make
-            it this far — don’t give up, we’re here to help.
-          </p>
-        </div>
-
-        <Card>
-          <p className="mb-1 text-2xl font-bold text-brand">94%</p>
-          <p className="text-sm text-muted">
-            of people like you reached their goal <span className="text-navy">in under 4 weeks</span>.
-          </p>
-        </Card>
-
-        <p className="mb-3 mt-8 text-center text-sm text-ink">
-          <span className="underline">Our advice:</span> use the Wellora diet &amp; training program
-        </p>
-        <Card>
-          <div className="flex flex-col items-center gap-4 sm:flex-row">
-            <CalendarIllustration date={goalDate} note={`${name}: ${targetWeight} kg`} />
-            <p className="text-center text-2xl font-light text-ink sm:text-left">
-              With the Wellora diet &amp; training program you can reach {targetWeight} kg already{' '}
-              <span className="font-semibold text-brand">{goalDateStr}</span>!
+        <div className="mx-auto max-w-2xl">
+          <div className="mb-4 rounded-xl bg-brand p-4 text-center text-white shadow-sm">
+            <h3 className="mb-1 font-semibold">Well done!</h3>
+            <p className="text-sm">
+              Losing weight isn’t easy, but you’re on the right track. Only <strong>1 in 8</strong> people make
+              it this far — don’t give up, we’re here to help.
             </p>
           </div>
-        </Card>
+
+          <Card>
+            <p className="mb-1 text-2xl font-bold text-brand">94%</p>
+            <p className="text-sm text-muted">
+              of people like you reached their goal <span className="text-navy">in under 4 weeks</span>.
+            </p>
+          </Card>
+
+          <p className="mb-3 mt-8 text-center text-sm text-ink">
+            <span className="underline">Our advice:</span> use the Wellora diet &amp; training program
+          </p>
+          <Card>
+            <div className="flex flex-col items-center gap-4 sm:flex-row">
+              <CalendarIllustration date={goalDate} note={`${name}: ${targetWeight} kg`} />
+              <p className="text-center text-2xl font-light text-ink sm:text-left">
+                With the Wellora diet &amp; training program you can reach {targetWeight} kg already{' '}
+                <span className="font-semibold text-brand">{goalDateStr}</span>!
+              </p>
+            </div>
+          </Card>
+        </div>
 
         <h2 className="mb-4 mt-8 text-center text-lg font-bold text-ink">
           From your very first month using Wellora:
         </h2>
-        <div className="mb-4 grid grid-cols-3 gap-2 text-center">
+        <div className="mx-auto mb-4 grid max-w-2xl grid-cols-3 gap-2 text-center">
           <div>
             <Illustration name="on-scale" />
             <p className="mt-2 text-xs font-bold text-ink">
@@ -237,8 +241,8 @@ export function ResultsPage() {
           </div>
         </div>
         <Card>
-          <p className="mb-3 text-sm font-semibold text-ink">Plus:</p>
-          <div className="grid grid-cols-2 gap-3 text-left text-sm text-ink">
+          <p className="mb-3 text-center text-sm font-semibold text-ink">Plus:</p>
+          <div className="mx-auto grid max-w-3xl grid-cols-1 gap-3 text-left text-sm text-ink sm:grid-cols-2 md:grid-cols-4">
             {BENEFIT_ROWS.map(([icon, label]) => (
               <div key={label} className="flex items-center gap-2">
                 <span className="text-lg">{icon}</span>
@@ -256,7 +260,7 @@ export function ResultsPage() {
         <h2 className="mb-3 text-center text-lg font-bold text-ink">
           In the Wellora eBook prepared just for you, you’ll get:
         </h2>
-        <div className="mb-6 flex flex-col gap-3">
+        <div className="mb-6 grid grid-cols-1 gap-3 md:grid-cols-2">
           {EBOOK_ITEMS.map((item) => (
             <div key={item} className="flex items-start gap-3 rounded-xl bg-slate-200/70 p-4 text-left text-sm text-ink">
               <span className="text-brand">✅</span>
@@ -269,7 +273,7 @@ export function ResultsPage() {
 
         <h2 className="mb-1 text-center text-lg font-bold text-ink">How does it work?</h2>
         <p className="mb-4 text-center text-sm text-muted">Just place the order — we’ll take care of the rest!</p>
-        <div className="mb-6 flex flex-col gap-4">
+        <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {HOW_IT_WORKS.map((step, i) => (
             <div key={step.title} className="flex items-start gap-3 text-left">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">
@@ -289,7 +293,7 @@ export function ResultsPage() {
         <h2 className="mb-4 text-center text-lg font-bold text-ink">
           Join thousands of satisfied Wellora users!
         </h2>
-        <div className="mb-2 flex flex-col gap-4">
+        <div className="mb-2 grid grid-cols-1 gap-4 md:grid-cols-3">
           {RESULTS_TESTIMONIALS.map((t) => (
             <div key={t.name} className="rounded-xl bg-white p-4 text-left shadow-sm">
               <div className="mb-1 flex items-center justify-between">
@@ -302,27 +306,29 @@ export function ResultsPage() {
             </div>
           ))}
         </div>
-        <p className="mb-8 text-xs text-muted">For our users’ privacy, names have been changed.</p>
+        <p className="mb-8 text-center text-xs text-muted">For our users’ privacy, names have been changed.</p>
 
-        <Card>
-          <h3 className="mb-1 font-semibold text-brand">100% satisfaction guarantee</h3>
-          <p className="text-sm text-muted">
-            If you’re not happy with your results in the first month of using Wellora, we’ll refund 100% of
-            what you paid — no questions asked.
-          </p>
-        </Card>
+        <div className="mx-auto max-w-2xl">
+          <Card>
+            <h3 className="mb-1 font-semibold text-brand">100% satisfaction guarantee</h3>
+            <p className="text-sm text-muted">
+              If you’re not happy with your results in the first month of using Wellora, we’ll refund 100% of
+              what you paid — no questions asked.
+            </p>
+          </Card>
+        </div>
 
         <h2 className="mb-4 mt-8 text-center text-xl font-bold text-ink">Choose your plan</h2>
-        <div className="flex flex-col gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {PLANS.map((plan) => (
             <div
               key={plan.id}
-              className={`rounded-2xl border-2 bg-white p-5 shadow-sm ${
+              className={`flex flex-col rounded-2xl border-2 bg-white p-5 shadow-sm ${
                 plan.highlighted ? 'border-brand' : 'border-brand/20'
               }`}
             >
               {plan.highlighted && (
-                <span className="mb-2 inline-block rounded-full bg-brand px-3 py-1 text-xs font-bold text-white">
+                <span className="mb-2 inline-block w-fit rounded-full bg-brand px-3 py-1 text-xs font-bold text-white">
                   MOST POPULAR
                 </span>
               )}
@@ -339,7 +345,7 @@ export function ResultsPage() {
               </ul>
               <button
                 onClick={() => navigate(`/checkout?plan=${plan.id}`)}
-                className="w-full rounded-xl bg-brand px-5 py-3 font-semibold text-white transition hover:bg-brand-dark"
+                className="mt-auto w-full rounded-xl bg-brand px-5 py-3 font-semibold text-white transition hover:bg-brand-dark"
               >
                 Add to cart
               </button>
@@ -356,7 +362,7 @@ export function ResultsPage() {
 }
 
 function Card({ children }: { children: React.ReactNode }) {
-  return <div className="mb-4 rounded-xl bg-white p-4 text-left shadow-sm">{children}</div>;
+  return <div className="mb-4 h-fit rounded-xl bg-white p-4 text-left shadow-sm">{children}</div>;
 }
 
 function StatTile({ label, value }: { label: string; value: string }) {

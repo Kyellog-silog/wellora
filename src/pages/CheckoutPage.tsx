@@ -39,7 +39,7 @@ export function CheckoutPage() {
   return (
     <div className="min-h-screen bg-tint">
       <Header />
-      <main className="mx-auto w-full max-w-md px-5 py-8">
+      <main className="mx-auto w-full max-w-2xl px-5 py-8">
         <SectionCard title="Order summary">
           <div className="flex items-start justify-between border-b border-brand/10 pb-3">
             <div>

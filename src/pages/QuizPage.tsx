@@ -104,7 +104,7 @@ export function QuizPage() {
   return (
     <div className="flex min-h-screen flex-col bg-tint">
       <Header onBack={stepIndex > 0 && step.kind !== 'loading' ? back : undefined} />
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-[15px] py-8">
+      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-[15px] py-8">
         {step.kind !== 'info' && step.kind !== 'testimonials' && (
           <>
             {step.heading && (
